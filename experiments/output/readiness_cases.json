@@ -1,0 +1,494 @@
+{
+  "label": "SYNTHETIC demonstration fixtures. Quality labels describe how these examples were written; they are not grade predictions produced by the tool.",
+  "run_at": "2026-10-19T15:21:57",
+  "model": "llama3.3:70b",
+  "base_url": "https://genai.rcac.purdue.edu/api",
+  "extraction_seconds": 8.8,
+  "extraction": {
+    "instructions_understanding": {
+      "level": "Clear",
+      "reason": "The instructions provide explicit and detailed requirements for the assignment.",
+      "questions": []
+    },
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "requirement": "Identify the article's authors and publication year in the first sentence.",
+        "source": "instructions",
+        "kind": "content",
+        "instruction_evidence": "Your summary must:\n1. Identify the article's authors and publication year in the first sentence.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "R2",
+        "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+        "source": "instructions",
+        "kind": "content",
+        "instruction_evidence": "2. Describe the study's method, including who participated and what the researchers compared.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "R3",
+        "requirement": "Report the study's main findings.",
+        "source": "instructions",
+        "kind": "content",
+        "instruction_evidence": "3. Report the study's main findings.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "R4",
+        "requirement": "State at least one limitation of the study.",
+        "source": "instructions",
+        "kind": "content",
+        "instruction_evidence": "4. State at least one limitation of the study.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "R5",
+        "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+        "source": "instructions",
+        "kind": "content",
+        "instruction_evidence": "5. End with one sentence explaining why the findings matter for writing courses.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "R6",
+        "requirement": "Include an APA-style reference for the article at the end of the summary.",
+        "source": "rubric",
+        "kind": "content",
+        "instruction_evidence": "Reference (3 pts): an APA-style reference for the article appears at the end of the summary.",
+        "evidence_verified": true,
+        "default_selected": true
+      },
+      {
+        "requirement_id": "W1",
+        "requirement": "Word count (150\u2013250 words)",
+        "source": "instructions",
+        "kind": "word_count",
+        "instruction_evidence": "Your summary must be between 150 and 250 words.",
+        "evidence_verified": true,
+        "default_selected": true
+      }
+    ],
+    "conflicts": [],
+    "notes": [],
+    "word_limit": {
+      "status": "clear",
+      "minimum": 150,
+      "maximum": 250,
+      "description": "150\u2013250 words",
+      "note": ""
+    },
+    "model": "llama3.3:70b",
+    "seconds": 8.8,
+    "fingerprint": "8d902439d6de5371d4198347095ee23d62daafad0bf92fd0e2fd210848b61a59"
+  },
+  "cases": [
+    {
+      "case": "draft_1_complete.txt",
+      "quality_label": "Complete / high quality",
+      "word_count": 205,
+      "seconds": 14.2,
+      "draft_understanding": {
+        "level": "Clear",
+        "reason": "The draft is well-structured and directly addresses the assignment.",
+        "questions": []
+      },
+      "rows": [
+        {
+          "requirement_id": "R1",
+          "requirement": "Identify the article's authors and publication year in the first sentence.",
+          "source": "instructions",
+          "expected_key": "authors_year",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "Lee and Ortiz (2023) studied whether the type of feedback students receive changes how they revise their essays."
+          ],
+          "validation_notes": [],
+          "explanation": "The first sentence identifies the authors and publication year.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R2",
+          "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+          "source": "instructions",
+          "expected_key": "method",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "They randomly assigned 80 first-year undergraduates in a six-week writing course to one of two conditions.",
+            "One group received weekly written comments from an instructor, and the other group received an automated checklist after each draft."
+          ],
+          "validation_notes": [],
+          "explanation": "The study's method, including participants and comparisons, is described.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R3",
+          "requirement": "Report the study's main findings.",
+          "source": "instructions",
+          "expected_key": "findings",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "Students who received instructor comments earned higher final essay scores than students who received only the checklist, and they also made more substantive revisions."
+          ],
+          "validation_notes": [],
+          "explanation": "The study's main findings are reported.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R4",
+          "requirement": "State at least one limitation of the study.",
+          "source": "instructions",
+          "expected_key": "limitation",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "One limitation is that the study took place in a single course at one university, so the results may not apply to other schools or to longer courses."
+          ],
+          "validation_notes": [],
+          "explanation": "At least one limitation of the study is stated.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R5",
+          "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+          "source": "instructions",
+          "expected_key": "implications",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "These findings matter for writing courses because they suggest that time spent on personal comments may lead students to revise more deeply than automated checklists do."
+          ],
+          "validation_notes": [],
+          "explanation": "The draft ends with a sentence explaining why the findings matter.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R6",
+          "requirement": "Include an APA-style reference for the article at the end of the summary.",
+          "source": "rubric",
+          "expected_key": "reference",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "Reference\nLee, J., & Ortiz, M. (2023). Instructor comments versus automated checklists in first-year writing. Journal of Writing Feedback, 12(2), 45-61."
+          ],
+          "validation_notes": [],
+          "explanation": "An APA-style reference for the article is included.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "W1",
+          "requirement": "Word count (150\u2013250 words)",
+          "source": "instructions",
+          "expected_key": "word_count",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [
+            "Counted in Python. Python str.split() with no arguments: tokens separated by any whitespace. Punctuation stays attached to the neighboring token. '150 words.' counts as two tokens."
+          ],
+          "explanation": "Draft has 205 words; the requirement is 150\u2013250 words.",
+          "next_action": ""
+        }
+      ],
+      "expected_not_extracted": []
+    },
+    {
+      "case": "draft_2_okay.txt",
+      "quality_label": "Okay / needs improvement",
+      "word_count": 155,
+      "seconds": 12.0,
+      "draft_understanding": {
+        "level": "Clear",
+        "reason": "The draft is readable and responds to the assignment.",
+        "questions": []
+      },
+      "rows": [
+        {
+          "requirement_id": "R1",
+          "requirement": "Identify the article's authors and publication year in the first sentence.",
+          "source": "instructions",
+          "expected_key": "authors_year",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "Lee and Ortiz (2023) looked at how feedback affects revision in a writing course."
+          ],
+          "validation_notes": [],
+          "explanation": "The first sentence identifies the authors and publication year.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R2",
+          "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+          "source": "instructions",
+          "expected_key": "method",
+          "expected": [
+            "Present",
+            "Needs review"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "Eighty first-year undergraduates were split into two groups for six weeks.",
+            "One group got comments from an instructor each week, while the other group got an automated checklist after every draft.",
+            "The researchers then compared final essay scores and how many substantive revisions students made in each group."
+          ],
+          "validation_notes": [],
+          "explanation": "The study's method is described, including participants and comparisons.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R3",
+          "requirement": "Report the study's main findings.",
+          "source": "instructions",
+          "expected_key": "findings",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [
+            "The instructor-comment group had higher final scores and made more substantive revisions than the checklist group."
+          ],
+          "validation_notes": [],
+          "explanation": "The main findings of the study are reported.",
+          "next_action": ""
+        },
+        {
+          "requirement_id": "R4",
+          "requirement": "State at least one limitation of the study.",
+          "source": "instructions",
+          "expected_key": "limitation",
+          "expected": [
+            "Missing",
+            "Needs review"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "No limitation of the study is stated in the draft.",
+          "next_action": "State at least one limitation of the study."
+        },
+        {
+          "requirement_id": "R5",
+          "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+          "source": "instructions",
+          "expected_key": "implications",
+          "expected": [
+            "Missing",
+            "Needs review"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "The draft does not end with a sentence explaining why the findings matter for writing courses.",
+          "next_action": "Add a sentence explaining why the findings matter for writing courses."
+        },
+        {
+          "requirement_id": "R6",
+          "requirement": "Include an APA-style reference for the article at the end of the summary.",
+          "source": "rubric",
+          "expected_key": "reference",
+          "expected": [
+            "Missing"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "No APA-style reference is included at the end of the summary.",
+          "next_action": "Include an APA-style reference for the article at the end of the summary."
+        },
+        {
+          "requirement_id": "W1",
+          "requirement": "Word count (150\u2013250 words)",
+          "source": "instructions",
+          "expected_key": "word_count",
+          "expected": [
+            "Present"
+          ],
+          "actual": "Present",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [
+            "Counted in Python. Python str.split() with no arguments: tokens separated by any whitespace. Punctuation stays attached to the neighboring token. '150 words.' counts as two tokens."
+          ],
+          "explanation": "Draft has 155 words; the requirement is 150\u2013250 words.",
+          "next_action": ""
+        }
+      ],
+      "expected_not_extracted": []
+    },
+    {
+      "case": "draft_3_failing.txt",
+      "quality_label": "Failing / missing major requirements",
+      "word_count": 58,
+      "seconds": 14.0,
+      "draft_understanding": {
+        "level": "Needs clarification",
+        "reason": "The draft lacks specific details about the article's authors, publication year, and study methodology.",
+        "questions": [
+          "What is the title of the article?",
+          "Who are the authors of the article?",
+          "What year was the article published?"
+        ]
+      },
+      "rows": [
+        {
+          "requirement_id": "R1",
+          "requirement": "Identify the article's authors and publication year in the first sentence.",
+          "source": "instructions",
+          "expected_key": "authors_year",
+          "expected": [
+            "Missing"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "The draft does not mention the article's authors or publication year.",
+          "next_action": "Add the authors and publication year to the first sentence"
+        },
+        {
+          "requirement_id": "R2",
+          "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+          "source": "instructions",
+          "expected_key": "method",
+          "expected": [
+            "Missing",
+            "Needs review"
+          ],
+          "actual": "Needs review",
+          "match": true,
+          "verified_evidence": [
+            "Some students got comments and some got a checklist"
+          ],
+          "validation_notes": [],
+          "explanation": "The draft partially describes the study's method but lacks clarity on who participated and what was compared.",
+          "next_action": "Provide more details about the study's methodology"
+        },
+        {
+          "requirement_id": "R3",
+          "requirement": "Report the study's main findings.",
+          "source": "instructions",
+          "expected_key": "findings",
+          "expected": [
+            "Needs review",
+            "Missing"
+          ],
+          "actual": "Needs review",
+          "match": true,
+          "verified_evidence": [
+            "The study found that feedback helps students"
+          ],
+          "validation_notes": [],
+          "explanation": "The draft reports some findings but lacks specificity on the main results.",
+          "next_action": "Clearly state the study's main findings"
+        },
+        {
+          "requirement_id": "R4",
+          "requirement": "State at least one limitation of the study.",
+          "source": "instructions",
+          "expected_key": "limitation",
+          "expected": [
+            "Missing"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "The draft does not state any limitation of the study.",
+          "next_action": "Add at least one limitation of the study"
+        },
+        {
+          "requirement_id": "R5",
+          "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+          "source": "instructions",
+          "expected_key": "implications",
+          "expected": [
+            "Missing",
+            "Needs review"
+          ],
+          "actual": "Needs review",
+          "match": true,
+          "verified_evidence": [
+            "I think teachers should give more feedback because students like it and it makes them feel supported in their work"
+          ],
+          "validation_notes": [],
+          "explanation": "The draft implies why feedback matters but does not clearly state why the findings matter for writing courses.",
+          "next_action": "End with a clear statement on why the findings matter for writing courses"
+        },
+        {
+          "requirement_id": "R6",
+          "requirement": "Include an APA-style reference for the article at the end of the summary.",
+          "source": "rubric",
+          "expected_key": "reference",
+          "expected": [
+            "Missing"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [],
+          "explanation": "The draft does not include an APA-style reference for the article.",
+          "next_action": "Add an APA-style reference for the article at the end of the summary"
+        },
+        {
+          "requirement_id": "W1",
+          "requirement": "Word count (150\u2013250 words)",
+          "source": "instructions",
+          "expected_key": "word_count",
+          "expected": [
+            "Missing"
+          ],
+          "actual": "Missing",
+          "match": true,
+          "verified_evidence": [],
+          "validation_notes": [
+            "Counted in Python. Python str.split() with no arguments: tokens separated by any whitespace. Punctuation stays attached to the neighboring token. '150 words.' counts as two tokens."
+          ],
+          "explanation": "Draft has 58 words; the requirement is 150\u2013250 words.",
+          "next_action": "Add about 92 words."
+        }
+      ],
+      "expected_not_extracted": []
+    }
+  ],
+  "total_seconds": 49.0
+}

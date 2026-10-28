@@ -1,0 +1,169 @@
+{
+ "run_at": "2026-10-27T20:18:41",
+ "endpoint": "http://127.0.0.1:8000/api/check",
+ "runs": [
+  {
+   "case": "draft_1_complete.txt",
+   "quality_label": "Complete",
+   "wall_seconds": 92.9,
+   "response": {
+    "results": [
+     {
+      "id": "word-count",
+      "check": "checkWordCount",
+      "requirement": "Meet the word limit",
+      "status": "Present",
+      "explanation": "Draft: 205 words. Required: 150–250 words.",
+      "evidence": "",
+      "next_action": "",
+      "source": "Python word count"
+     },
+     {
+      "id": "R1",
+      "check": "checkContent",
+      "requirement": "Identify authors and year",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Lee and Ortiz (2023) studied whether the type of feedback students receive changes how they revise their essays.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+     },
+     {
+      "id": "R2",
+      "check": "checkContent",
+      "requirement": "Describe study method",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "They randomly assigned 80 first-year undergraduates in a six-week writing course to one of two conditions.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+     },
+     {
+      "id": "R3",
+      "check": "checkContent",
+      "requirement": "Report main findings",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Students who received instructor comments earned higher final essay scores than students who received only the checklist, and they also made more substantive revisions.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "3. Report the study's main findings."
+     },
+     {
+      "id": "R4",
+      "check": "checkContent",
+      "requirement": "State limitation",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "One limitation is that the study took place in a single course at one university, so the results may not apply to other schools or to longer courses.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "4. State at least one limitation of the study."
+     },
+     {
+      "id": "R5",
+      "check": "checkContent",
+      "requirement": "Explain why findings matter",
+      "status": "Needs review",
+      "explanation": "The explanation is somewhat vague.",
+      "evidence": "These findings matter for writing courses because they suggest that time spent on personal comments may lead students to revise more deeply than automated checklists do.",
+      "next_action": "Revise the final sentence to explicitly state the implications for writing courses.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+     }
+    ],
+    "notes": [],
+    "ai_enabled": true,
+    "summary": "The draft is mostly ready but needs a clearer explanation of why the findings matter for writing courses. The student should revise the final sentence to explicitly state the implications for writing courses.",
+    "model": "llama3.3:70b",
+    "seconds": 92.8,
+    "counts": {
+     "Missing": 0,
+     "Not evaluated": 0,
+     "Needs review": 1,
+     "Present": 5
+    },
+    "run_id": "96899610-3767-4699-80ac-6a36ee5bd3f7"
+   },
+   "comparison": [
+    {
+     "key": "authors_year",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "method",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "findings",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "limitation",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "implications",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Needs review",
+     "match": false
+    },
+    {
+     "key": "word_count",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    }
+   ]
+  },
+  {
+   "case": "draft_2_okay.txt",
+   "quality_label": "Okay: missing an explicit limitation",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  },
+  {
+   "case": "draft_3_failing.txt",
+   "quality_label": "Weak: missing several required elements",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  },
+  {
+   "case": "draft_2_okay.txt + added limitation sentence",
+   "quality_label": "Okay draft after revision",
+   "wall_seconds": 150.1,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  }
+ ]
+}

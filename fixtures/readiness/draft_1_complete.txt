@@ -1,0 +1,8 @@
+Lee and Ortiz (2023) studied whether the type of feedback students receive changes how they revise their essays. They randomly assigned 80 first-year undergraduates in a six-week writing course to one of two conditions. One group received weekly written comments from an instructor, and the other group received an automated checklist after each draft. The researchers compared the two groups' final essay scores and counted the number of substantive revisions each student made between drafts.
+
+Students who received instructor comments earned higher final essay scores than students who received only the checklist, and they also made more substantive revisions. The authors concluded that personalized comments were linked to stronger revision behavior.
+
+One limitation is that the study took place in a single course at one university, so the results may not apply to other schools or to longer courses. The authors also note that instructors knew which condition each student was in, which could have influenced their grading. These findings matter for writing courses because they suggest that time spent on personal comments may lead students to revise more deeply than automated checklists do.
+
+Reference
+Lee, J., & Ortiz, M. (2023). Instructor comments versus automated checklists in first-year writing. Journal of Writing Feedback, 12(2), 45-61.

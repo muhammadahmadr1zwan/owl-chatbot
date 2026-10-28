@@ -1,0 +1,48 @@
+{
+  "label": "synthetic",
+  "status": "completed",
+  "experiment_mode": "two_model_handoff",
+  "base_url": "https://genai.rcac.purdue.edu/api",
+  "word_count_convention": "Python str.split() with no arguments: tokens separated by any whitespace. Punctuation stays attached to the neighboring token. '150 words.' counts as two tokens.",
+  "word_count": 83,
+  "word_limit": 150,
+  "instructions": "Write a summary of no more than 150 words. The summary must discuss each of these requirements:\n1. The study's method.\n2. The study's main findings.\n3. At least one limitation of the study.",
+  "draft": "Researchers randomly assigned 80 undergraduates to one of two feedback conditions during a six-week writing course. One group received weekly comments from an instructor. The other group received an automated checklist after each draft. The study compared final essay scores and the number of substantive revisions. Students who received instructor comments earned higher final scores than students who received only the checklist. They also completed more substantive revisions. The authors reported that personalized comments were associated with stronger revision behavior in this sample.",
+  "expected_findings": [
+    {
+      "requirement": "Summary of no more than 150 words",
+      "expected_status": "Present",
+      "note": "EVALUATION ONLY: the draft is intentionally under 150 whitespace tokens. Judge this with the calculated count, not a model recount."
+    },
+    {
+      "requirement": "The study's method",
+      "expected_status": "Present",
+      "note": "EVALUATION ONLY: the draft states random assignment of 80 undergraduates to weekly instructor comments or an automated checklist during a six-week course, and comparison of final essay scores and substantive revisions."
+    },
+    {
+      "requirement": "The study's main findings",
+      "expected_status": "Present",
+      "note": "EVALUATION ONLY: the draft states higher final scores and more substantive revisions for the instructor-comment group, described as an association with stronger revision behavior."
+    },
+    {
+      "requirement": "At least one limitation of the study",
+      "expected_status": "Missing",
+      "note": "EVALUATION ONLY: the draft deliberately omits any limitation. The phrase 'in this sample' is not a stated limitation."
+    }
+  ],
+  "model_a": {
+    "requested_model_id": "llama3.3:70b",
+    "response_model_id": "llama3.3:70b",
+    "elapsed_seconds": 6.836,
+    "report": "Here are the results of the assignment-readiness check:\n\n1. Requirement: The study's method.\nStatus: Present\nSupporting excerpt: \"Researchers randomly assigned 80 undergraduates to one of two feedback conditions during a six-week writing course.\"\nExplanation: This sentence clearly describes the study's method, which involved random assignment of participants to different feedback conditions.\n\n2. Requirement: The study's main findings.\nStatus: Present\nSupporting excerpt: \"Students who received instructor comments earned higher final scores than students who received only the checklist. They also completed more substantive revisions.\"\nExplanation: This sentence presents the main findings of the study, which compared the outcomes of two different feedback conditions.\n\n3. Requirement: At least one limitation of the study.\nStatus: Missing\nSupporting excerpt: None\nExplanation: The draft does not mention any limitations of the study, which is a required element according to the assignment instructions.\n\n4. Requirement: Summary length (no more than 150 words)\nStatus: Present\nSupporting excerpt: None (calculated word count: 83)\nExplanation: The calculated word count of 83 is within the 150-word limit, so this requirement is met."
+  },
+  "model_b": {
+    "requested_model_id": "mistral:latest",
+    "response_model_id": "mistral:latest",
+    "elapsed_seconds": 1.963,
+    "report": " The other model's report is generally sound, but it missed one requirement stated in the assignment instructions: At least one limitation of the study. Although the student draft does not explicitly state a limitation, it could be inferred from the study design that one potential limitation might be the generalizability of the results to other populations or contexts, as the sample consisted only of undergraduates participating in a six-week writing course.\n\nHere's an example of how the report could be corrected:\n\n1. Requirement: The study's method.\nStatus: Present\nSupporting excerpt: \"Researchers randomly assigned 80 undergraduates to one of two feedback conditions during a six-week writing course.\"\nExplanation: This sentence clearly describes the study's method, which involved random assignment of participants to different feedback conditions.\n\n2. Requirement: The study's main findings.\nStatus: Present\nSupporting excerpt: \"Students who received instructor comments earned higher final scores than students who received only the checklist. They also completed more substantive revisions.\"\nExplanation: This sentence presents the main findings of the study, which compared the outcomes of two different feedback conditions.\n\n3. Requirement: At least one limitation of the study.\nStatus: Needs review\nSupporting excerpt: \"The sample consisted only of undergraduates participating in a six-week writing course.\"\nExplanation: While this sentence describes the population and duration of the study, it could also be interpreted as a potential limitation, suggesting that the results may not generalize to other populations or contexts.\n\n4. Requirement: Summary length (no more than 150 words)\nStatus: Present\nSupporting excerpt: None (calculated word count: 83)\nExplanation: The calculated word count of 83 is within the 150-word limit, so this requirement is met."
+  },
+  "available_model_count": 33,
+  "error": null,
+  "note": null
+}

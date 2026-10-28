@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Purdue Assignment Readiness Checker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Top header -->
+    <header>
+        <div>
+            <h1>Purdue Assignment Readiness Checker</h1>
+            <p>Check your draft against assignment requirements.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- LEFT SIDE -->
+        <section class="input-panel">
+            <div class="section">
+                <h2>1. Assignment Instructions</h2>
+
+                <div class="source-toggle" role="group"
+                     aria-label="assignment instructions or rubric input method">
+                    <label>
+                        <input type="radio" name="instructionsSource"
+                               value="file" checked>
+                        Upload file
+                    </label>
+
+                    <label>
+                        <input type="radio" name="instructionsSource"
+                               value="text">
+                        Paste text
+                    </label>
+                </div>
+
+                <div id="instructionsUpload" class="upload-box">
+                    <label for="instructionsFile">
+                        Upload your assignment instructions or rubric
+                    </label>
+
+                    <input type="file" id="instructionsFile"
+                           accept=".pdf,.docx,.txt"
+                           aria-describedby="instructionsFileStatus">
+
+                    <p id="instructionsFileStatus"
+                       class="file-status" role="status">
+                        No file selected. PDF, DOCX, or TXT, up to 10 MB.
+                    </p>
+
+                    <button type="button" id="instructionsRemove"
+                            class="remove-button hidden">
+                        Remove file
+                    </button>
+                </div>
+
+                <div id="instructionsExtractedWrap" class="extracted-wrap" hidden><label for="instructionsExtracted">Extracted text (review and edit)</label><textarea id="instructionsExtracted" class="draft-box"></textarea></div>
+
+                <label class="text-label hidden"
+                       id="instructionsTextLabel" for="instructions">
+                    Paste your assignment instructions or rubric
+                </label>
+
+                <textarea
+                    id="instructions"
+                    hidden
+                    placeholder="Paste the assignment instructions here..."
+                ></textarea>
+            </div>
+
+            <div class="section">
+                <h2>2. Student Draft</h2>
+
+                <div class="source-toggle" role="group"
+                     aria-label="student draft input method">
+                    <label>
+                        <input type="radio" name="draftSource"
+                               value="file" checked>
+                        Upload file
+                    </label>
+
+                    <label>
+                        <input type="radio" name="draftSource"
+                               value="text">
+                        Paste text
+                    </label>
+                </div>
+
+                <div id="draftUpload" class="upload-box">
+                    <label for="draftFile">
+                        Upload your student draft
+                    </label>
+
+                    <input type="file" id="draftFile"
+                           accept=".pdf,.docx,.txt"
+                           aria-describedby="draftFileStatus">
+
+                    <p id="draftFileStatus" class="file-status" role="status">
+                        No file selected. PDF, DOCX, or TXT, up to 10 MB.
+                    </p>
+
+                    <button type="button" id="draftRemove"
+                            class="remove-button hidden">
+                        Remove file
+                    </button>
+                </div>
+
+                <div id="draftExtractedWrap" class="extracted-wrap" hidden><label for="draftExtracted">Extracted text (review and edit)</label><textarea id="draftExtracted" class="draft-box"></textarea></div>
+
+                <label class="text-label hidden"
+                       id="draftTextLabel" for="draft">
+                    Paste your student draft
+                </label>
+
+                <textarea
+                    id="draft"
+                    hidden
+                    class="draft-box"
+                    placeholder="Paste your draft here..."
+                ></textarea>
+
+                <p id="wordCount" class="word-count" hidden>
+                    Word count: 0
+                </p>
+            </div>
+
+            <div class="section">
+                <h2>3. Input Understanding</h2>
+                <p class="helper-text">Extracted files can be reviewed and corrected before checking. Pasted text remains editable.</p>
+                <div id="understanding" aria-live="polite" class="confidence-box">Provide both inputs to see their readiness.</div>
+            </div>
+
+            <div class="section">
+                <h2>4. Select What to Check</h2>
+
+                <label class="check-option">
+                    <input type="checkbox" id="checkWordCount" checked>
+                    <div>
+                        <strong>Word Count</strong>
+                        <span>
+                            Check whether the draft stays within the required length.
+                        </span>
+                    </div>
+                </label>
+
+                <label class="check-option">
+                    <input type="checkbox" id="checkContent" checked>
+                    <div>
+                        <strong>Required Content</strong>
+                        <span>Check whether required topics are included.</span>
+                    </div>
+                </label>
+
+                <label class="check-option unavailable">
+                    <input type="checkbox" id="checkStructure" disabled>
+                    <div>
+                        <strong>Organization · Not available yet</strong>
+                        <span>Review the basic structure of the draft.</span>
+                    </div>
+                </label>
+
+                <label class="check-option unavailable">
+                    <input type="checkbox" id="checkCitations" disabled>
+                    <div>
+                        <strong>Citations · Not available yet</strong>
+                        <span>
+                            Check whether citation requirements appear to be included.
+                        </span>
+                    </div>
+                </label>
+
+                <label class="check-option unavailable">
+                    <input type="checkbox" id="checkTone" disabled>
+                    <div>
+                        <strong>Academic Tone · Not available yet</strong>
+                        <span>
+                            Review whether the writing sounds appropriate for an assignment.
+                        </span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="section">
+                <h2>5. Optional Prompt</h2>
+
+                <label for="optionalPrompt">
+                    Anything specific you want us to check?
+                </label>
+
+                <textarea
+                    id="optionalPrompt"
+                    class="prompt-box"
+                    placeholder="I mainly care about the analysis section."
+                ></textarea>
+            </div>
+
+            <fieldset class="section mode-fieldset">
+                <legend>6. Review Mode</legend>
+
+                <div class="mode-toggle">
+                    <label>
+                        <input type="radio" name="reviewMode"
+                               value="fast" checked>
+                        <strong>Standard</strong>
+                        <span>One checker call + evidence validation</span>
+                    </label>
+
+                    <label class="unavailable">
+                        <input type="radio" name="reviewMode"
+                               value="detailed" disabled>
+                        <strong>Detailed</strong>
+                        <span>Not available yet (second reviewer)</span>
+                    </label>
+                </div>
+
+                <p id="modeDescription" class="helper-text">
+                    Standard mode sends the inputs to the configured checker once; every quotation is verified before display.
+                </p>
+            </fieldset>
+
+            <div id="effortIndicator" class="helper-text" aria-live="polite"></div>
+            <p class="demo-note">
+                TXT, text-based PDF, and DOCX can be extracted for review. AI content checks require a configured model; without one, uncertain findings are labeled Needs review.
+            </p>
+            <p id="checkerStatus" class="checker-status" role="status">Checking AI connection…</p>
+
+            <p id="inputError" class="error-message hidden" role="alert"></p>
+
+            <button id="checkButton" type="button">
+                Check Assignment
+            </button>
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="results-panel">
+            <div class="results-header">
+                <div>
+                    <h2>Results</h2>
+                    <p>Evidence-based feedback from your selected checks.</p>
+                </div>
+
+                <button id="resetButton" class="reset-button">
+                    Start Over
+                </button>
+            </div>
+
+            <div id="emptyResults" class="empty-state">
+                <h3>No results yet</h3>
+
+                <p>
+                    Upload or paste the assignment instructions and your draft,
+                    then click Check Assignment.
+                </p>
+            </div>
+
+            <div id="resultNotice" class="helper-text hidden" role="status"></div>
+            <div id="progress" class="progress hidden" role="status"></div>
+            <div id="results" class="hidden" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="OwlUI.js"></script>
+</body>
+</html>

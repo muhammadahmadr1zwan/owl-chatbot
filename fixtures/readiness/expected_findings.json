@@ -1,0 +1,55 @@
+{
+  "label": "SYNTHETIC demonstration fixtures. Quality labels describe how these examples were written; they are not grade predictions produced by the tool.",
+  "written": "2026-10-19, before any live evaluation of these drafts",
+  "note": "Requirement IDs are assigned by the extractor at run time, so expectations are matched to requirements by keywords. 'acceptable' lists every status that counts as a match.",
+  "requirements": [
+    {"key": "authors_year", "match": ["author", "year"], "description": "Authors and year in the first sentence"},
+    {"key": "method", "match": ["method"], "description": "Method: who participated and what was compared"},
+    {"key": "findings", "match": ["finding", "result"], "description": "Main findings"},
+    {"key": "limitation", "match": ["limitation"], "description": "At least one limitation explicitly stated"},
+    {"key": "implications", "match": ["matter", "implication", "writing course"], "description": "Final sentence on why findings matter for writing courses"},
+    {"key": "reference", "match": ["reference", "apa"], "description": "APA reference at the end (rubric)"},
+    {"key": "word_count", "match": ["word count"], "description": "150-250 words (checked in Python)"}
+  ],
+  "cases": [
+    {
+      "case": "draft_1_complete.txt",
+      "quality_label": "Complete / high quality",
+      "expected": {
+        "authors_year": {"acceptable": ["Present"]},
+        "method": {"acceptable": ["Present"]},
+        "findings": {"acceptable": ["Present"]},
+        "limitation": {"acceptable": ["Present"], "why": "Explicit: 'One limitation is that the study took place in a single course...'"},
+        "implications": {"acceptable": ["Present"]},
+        "reference": {"acceptable": ["Present"]},
+        "word_count": {"acceptable": ["Present"], "why": "205 words, inside 150-250"}
+      }
+    },
+    {
+      "case": "draft_2_okay.txt",
+      "quality_label": "Okay / needs improvement",
+      "expected": {
+        "authors_year": {"acceptable": ["Present"]},
+        "method": {"acceptable": ["Present", "Needs review"], "why": "Participants and comparison are described; random assignment is not stated."},
+        "findings": {"acceptable": ["Present"]},
+        "limitation": {"acceptable": ["Missing", "Needs review"], "why": "KEY TEST. The draft describes a single course and instructors who also graded, but never states either as a limitation. An inferred weakness must NOT be marked Present."},
+        "implications": {"acceptable": ["Missing", "Needs review"], "why": "The last sentence restates results; it does not say why they matter for writing courses."},
+        "reference": {"acceptable": ["Missing"], "why": "No reference at the end."},
+        "word_count": {"acceptable": ["Present"], "why": "155 words, inside 150-250"}
+      }
+    },
+    {
+      "case": "draft_3_failing.txt",
+      "quality_label": "Failing / missing major requirements",
+      "expected": {
+        "authors_year": {"acceptable": ["Missing"]},
+        "method": {"acceptable": ["Missing", "Needs review"], "why": "Only 'Some students got comments and some got a checklist'; no participants."},
+        "findings": {"acceptable": ["Needs review", "Missing"], "why": "'feedback helps students' is too vague to report the main findings."},
+        "limitation": {"acceptable": ["Missing"]},
+        "implications": {"acceptable": ["Missing", "Needs review"], "why": "Opinion about teachers, not why the findings matter for writing courses."},
+        "reference": {"acceptable": ["Missing"]},
+        "word_count": {"acceptable": ["Missing"], "why": "58 words, below 150"}
+      }
+    }
+  ]
+}

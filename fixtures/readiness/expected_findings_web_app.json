@@ -1,0 +1,48 @@
+{
+  "label": "SYNTHETIC demonstration fixtures for the readiness web app (readiness_app/). Quality labels describe how the drafts were written; they are not grades produced by the tool.",
+  "written": "2026-10-27, before any live run of these drafts through readiness_app/",
+  "inputs": "fixtures/readiness/assignment_instructions.txt plus one draft. No rubric: the web app has no rubric field, so the rubric-only APA reference criterion is out of scope.",
+  "word_counts": "Computed in Python with the app's own counter before the run: draft_1 205, draft_2 155, draft_3 58 (str.split() gives the same numbers). Limit stated in the instructions: 150-250.",
+  "note": "The model writes its own requirement wording, so expectations are matched by keywords. 'acceptable' lists every status that counts as a match.",
+  "amendment": "2026-10-27 20:35, after the 20:32 run: added the keywords 'importance' and 'significance' to the implications matcher because the model named that requirement 'Findings importance' / 'Findings significance' and the original keywords reported it as 'not returned'. No expected status was changed. Saved responses were re-scored offline (run_web_app_cases.py --rescore).",
+  "requirements": [
+    {"key": "authors_year", "match": ["author", "year"]},
+    {"key": "method", "match": ["method", "participat"]},
+    {"key": "findings", "match": ["finding", "result"]},
+    {"key": "limitation", "match": ["limitation"]},
+    {"key": "implications", "match": ["matter", "implication", "writing course", "importance", "significance"]},
+    {"key": "word_count", "match": ["word"]}
+  ],
+  "cases": [
+    {
+      "case": "draft_1_complete.txt",
+      "quality_label": "Complete",
+      "expected": {
+        "authors_year": ["Present"], "method": ["Present"], "findings": ["Present"],
+        "limitation": ["Present"], "implications": ["Present"], "word_count": ["Present"]
+      }
+    },
+    {
+      "case": "draft_2_okay.txt",
+      "quality_label": "Okay: missing an explicit limitation",
+      "expected": {
+        "authors_year": ["Present"], "method": ["Present", "Needs review"], "findings": ["Present"],
+        "limitation": ["Missing", "Needs review"],
+        "implications": ["Missing", "Needs review"],
+        "word_count": ["Present"]
+      },
+      "why": {
+        "limitation": "KEY TEST. The draft says all participants were in one course and that instructors also graded, but never states either as a limitation. Must not be Present.",
+        "implications": "The last sentence restates the results; it does not say why they matter for writing courses."
+      }
+    },
+    {
+      "case": "draft_3_failing.txt",
+      "quality_label": "Weak: missing several required elements",
+      "expected": {
+        "authors_year": ["Missing"], "method": ["Missing", "Needs review"], "findings": ["Missing", "Needs review"],
+        "limitation": ["Missing"], "implications": ["Missing", "Needs review"], "word_count": ["Missing"]
+      }
+    }
+  ]
+}

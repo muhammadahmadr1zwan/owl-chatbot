@@ -16,3 +16,7 @@ venv/
 # Streamlit local config (for local dev only)
 .streamlit/
 
+# Demo recordings are shared from OneDrive; they are too large to keep in the clone.
+*.mp4
+*.webm
+

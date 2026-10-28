@@ -1,0 +1,7 @@
+Rubric (20 points) - SYNTHETIC DEMO RUBRIC
+
+Method (5 pts): participants, conditions, and what was measured are described accurately.
+Findings (5 pts): the main results are reported, including which group did better.
+Limitation (4 pts): at least one limitation of the study is explicitly stated.
+Implications (3 pts): the final sentence explains why the findings matter for writing courses.
+Reference (3 pts): an APA-style reference for the article appears at the end of the summary.
