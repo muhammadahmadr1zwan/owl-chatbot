@@ -89,20 +89,111 @@ def extract_file(data, ext):
 def word_count(text): return len(re.findall(r"\b[\w]+(?:['’\-][\w]+)*\b", text, re.UNICODE))
 
 
+_NUM = r'(\d{1,3}(?:,\d{3})+|\d+)'
+_WORDS = r'\s*(?:-\s*)?words?\b'
+LIMIT_PATTERNS = [
+    ('range', re.compile(rf'\b(?:between|from)\s+{_NUM}\s+(?:and|to|[-–—])\s+{_NUM}{_WORDS}', re.I)),
+    ('range', re.compile(rf'\b{_NUM}\s*(?:[-–—]|to)\s*{_NUM}{_WORDS}', re.I)),
+    ('minimum', re.compile(rf'\b(?:at least|no (?:fewer|less) than|minimum(?: of)?|min\.?|(?<!no )(?<!not )more than)\s*{_NUM}{_WORDS}', re.I)),
+    ('minimum', re.compile(rf'\b{_NUM}{_WORDS}\s+(?:or more|minimum|at least)\b', re.I)),
+    ('maximum', re.compile(rf'\b(?:maximum(?: of)?|max\.?|(?:no|not) more than|not (?:to )?exceed(?:ing)?|up to|at most|'
+                           rf'(?<!no )(?<!not )(?:fewer|less) than|under|limit(?:ed)? (?:of|to))\s*{_NUM}{_WORDS}', re.I)),
+    ('maximum', re.compile(rf'\b{_NUM}{_WORDS}\s+(?:or (?:fewer|less)|maximum|at most)\b', re.I)),
+]
+# A limit counts toward a conflict only when it is mandatory and applies to the whole submission.
+ADVISORY = re.compile(r'\b(?:recommend\w*|suggest\w*|aim|ideal(?:ly)?|target|prefer\w*|optional(?:ly)?|may(?! not)|'
+                      r'about|around|approximately|roughly|encouraged)\b', re.I)
+SECTION = re.compile(r'\b(?:abstract|introduction|conclusion|section|paragraph|appendix|annotation|cover letter|'
+                     r'bibliography|main text|body|caption|entry|entries|each)s?\b', re.I)
+STAGE = re.compile(r'\b(?:(?:first|rough|initial|revised|final)\s+(?:draft|version|submission)|revision)\b', re.I)
+REPLACEMENT = re.compile(r'\b(?:instead|replaces?|replaced|replacing|supersedes?|overrides?|no longer|correction|'
+                         r'changed to|(?:is|are) now|must now)\b|\bupdate:', re.I)
+
+
+def _clauses(text):
+    """(start, end) spans of clauses split at sentence ends, semicolons and line breaks."""
+    spans, start = [], 0
+    for m in re.finditer(r'(?<!\d)(?<!\bmin)(?<!\bmax)[.!?](?=\s|$)|[;\n]', text, re.I):
+        spans.append((start, m.end())); start = m.end()
+    spans.append((start, len(text)))
+    return [(a, b) for a, b in spans if text[a:b].strip()]
+
+
+def word_limits(instructions):
+    """Every explicit word limit, with the exact clause that states it and how it applies."""
+    found, used = [], []
+    for kind, pattern in LIMIT_PATTERNS:
+        for m in pattern.finditer(instructions):
+            if any(m.start() < b and a < m.end() for a, b in used): continue
+            used.append((m.start(), m.end()))
+            values = [int(x.replace(',', '')) for x in m.groups()]
+            strict = re.match(r'(?:fewer|less) than|under|more than', m.group(0), re.I)
+            lo, hi = (sorted(values) if kind == 'range' else
+                      (values[0] + bool(strict), None) if kind == 'minimum' else (None, values[0] - bool(strict)))
+            found.append({'min': lo, 'max': hi, 'span': (m.start(), m.end())})
+    clauses = _clauses(instructions)
+    for limit in found:
+        a, b = next(c for c in clauses if c[0] <= limit['span'][0] < c[1])
+        clause = instructions[a:b]
+        lead_start = max([a] + [l['span'][1] for l in found if a <= l['span'][1] <= limit['span'][0]]
+                         + [a + i.end() for i in re.finditer(r',|\bbut\b', clause) if a + i.end() <= limit['span'][0]])
+        lead, tail = instructions[lead_start:limit['span'][1]], instructions[limit['span'][1]:b].split(',')[0]
+        section = SECTION.search(clause)
+        limit.update(quote=clause.strip(), advisory=bool(ADVISORY.search(lead) or ADVISORY.search(tail)),
+                     scope=section.group(0).lower() if section else 'submission',
+                     replaces=bool(REPLACEMENT.search(clause)), clause=(a, b))
+    return sorted(found, key=lambda l: l['span'])
+
+
+def describe_limit(lo, hi):
+    if lo is not None and hi is not None: return f'{lo}–{hi}' if lo != hi else f'exactly {lo}'
+    return f'at least {lo}' if lo is not None else f'at most {hi}'
+
+
 def word_rule(instructions):
-    numeric = r'([\d,]+)'
-    patterns = [
-        (rf'\b(?:between|from)\s+{numeric}\s+(?:and|to|[-–])\s+{numeric}\s*words?\b', 'range'),
-        (rf'\b{numeric}\s*[-–]\s*{numeric}\s*words?\b', 'range'),
-        (rf'\b(?:at least|minimum(?: of)?|min\.?)\s*{numeric}\s*words?\b', 'minimum'),
-        (rf'\b(?:maximum(?: of)?|max(?:imum)?\.?|no more than|up to|at most)\s*{numeric}\s*words?\b', 'maximum'),
-    ]
-    for pattern, kind in patterns:
-        match = re.search(pattern, instructions, re.I)
-        if match:
-            values = [int(x.replace(',', '')) for x in match.groups()]
-            return kind, sorted(values) if kind == 'range' else values[0]
-    return None
+    """(rule, issues). rule is (min, max) for the whole submission or None; issues explain unresolved limits."""
+    limits = word_limits(instructions)
+    mandatory = [l for l in limits if not l['advisory'] and l['scope'] == 'submission']
+    issues = []
+    replacing = [l for l in mandatory if l['replaces']]
+    if replacing:
+        last = replacing[-1]
+        in_clause = [l for l in mandatory if l['clause'] == last['clause']]
+        earlier = [l for l in mandatory if l['span'] < last['span'] and l['clause'] != last['clause']]
+        if len(in_clause) > 1:
+            issues.append({'kind': 'unclear', 'title': 'Word limit needs clarification',
+                'passages': [last['quote']],
+                'explanation': 'This passage says a limit was replaced but states more than one limit, so which one applies is unclear.',
+                'next_action': 'Ask your instructor which word limit applies.'})
+            return None, issues, limits
+        mandatory = [l for l in mandatory if l not in earlier]
+        if earlier:
+            issues.append({'kind': 'replaced', 'title': 'Earlier word limit replaced',
+                'passages': [earlier[-1]['quote'], last['quote']],
+                'explanation': f'The instructions say the later limit replaces the earlier one, so {describe_limit(last["min"], last["max"])} words is used.',
+                'next_action': ''})
+    if not mandatory: return None, issues, limits
+    lo = max((l['min'] for l in mandatory if l['min'] is not None), default=None)
+    hi = min((l['max'] for l in mandatory if l['max'] is not None), default=None)
+    if lo is not None and hi is not None and lo > hi:
+        first, second = sorted([next(l for l in mandatory if l['min'] == lo), next(l for l in mandatory if l['max'] == hi)],
+                               key=lambda l: l['span'])
+        stages = {m.group(0).lower() if (m := STAGE.search(l['quote'])) else '' for l in (first, second)}
+        reason = ('the instructions mention a replacement or update' if not replacing and REPLACEMENT.search(instructions)
+                  else 'they may apply to different drafts' if len(stages) > 1 else '')
+        if reason:
+            issues.append({'kind': 'unclear', 'title': 'Word limit needs clarification',
+                'passages': list(dict.fromkeys([first['quote'], second['quote']])),
+                'explanation': f'These limits cannot both be met, but {reason}, so which one applies is unclear.',
+                'next_action': 'Ask your instructor which word limit applies.'})
+            return None, issues, limits
+        issues.append({'kind': 'conflict', 'title': 'Conflicting word limits',
+            'passages': list(dict.fromkeys([first['quote'], second['quote']])),
+            'explanation': (f'These limits apply to the same submission but cannot both be met: '
+                            f'{describe_limit(first["min"], first["max"])} words versus {describe_limit(second["min"], second["max"])} words.'),
+            'next_action': 'Ask your instructor which word limit applies before revising for length.'})
+        return 'conflict', issues, limits
+    return (lo, hi), issues, limits
 
 
 def row(id, check, label, status, explanation, evidence='', action='', source='local'):
@@ -110,18 +201,36 @@ def row(id, check, label, status, explanation, evidence='', action='', source='l
             'evidence': evidence, 'next_action': action, 'source': source}
 
 
-def local_checks(instructions, draft, checks):
+def local_checks(instructions, draft, checks, issues=None):
     rows = []
     if 'checkWordCount' in checks:
         n = word_count(draft)
-        rule = word_rule(instructions)
-        if rule:
-            kind, val = rule
-            if kind == 'range': ok = val[0] <= n <= val[1]; desc = f'{val[0]}–{val[1]}'
-            elif kind == 'minimum': ok = n >= val; desc = f'at least {val}'
-            else: ok = n <= val; desc = f'at most {val}'
+        rule, found, limits = word_rule(instructions)
+        if issues is not None: issues.extend(found)
+        ignored = [l for l in limits if l['advisory'] or l['scope'] != 'submission']
+        aside = ''
+        if ignored:
+            aside = ' Not judged: ' + '; '.join(
+                f'{describe_limit(l["min"], l["max"])} words ({"recommended" if l["advisory"] else "applies to the " + l["scope"]})'
+                for l in ignored) + '.'
+        if rule == 'conflict':
+            rows.append(row('word-count', 'checkWordCount', 'Meet the word limit', 'Needs review',
+                f'Draft: {n} words. The instructions state word limits that cannot both be met, so length was not judged.{aside}',
+                action='Ask your instructor which word limit applies.'))
+        elif rule:
+            lo, hi = rule
+            ok = (lo is None or n >= lo) and (hi is None or n <= hi)
             rows.append(row('word-count', 'checkWordCount', 'Meet the word limit', 'Present' if ok else 'Missing',
-                f'Draft: {n} words. Required: {desc} words.', action='' if ok else 'Adjust draft length to meet the stated limit.'))
+                f'Draft: {n} words. Required: {describe_limit(lo, hi)} words.{aside}',
+                action='' if ok else 'Adjust draft length to meet the stated limit.'))
+        elif any(i['kind'] == 'unclear' for i in found):
+            rows.append(row('word-count', 'checkWordCount', 'Meet the word limit', 'Needs review',
+                f'Draft: {n} words. Which word limit applies is unclear, so length was not judged.{aside}',
+                action='Ask your instructor which word limit applies.'))
+        elif ignored:
+            rows.append(row('word-count','checkWordCount','Word count','Not evaluated',
+                f'Draft: {n} words. No required word limit for the whole submission was found, so length was not judged.{aside}',
+                action='If a section has its own limit, check that section\'s length separately.'))
         else:
             rows.append(row('word-count','checkWordCount','Word count','Not evaluated',
                 f'Draft: {n} words. No word limit was found in the instructions, so length was not judged.',
@@ -130,7 +239,7 @@ def local_checks(instructions, draft, checks):
         clauses = []
         for segment in re.split(r'[\n;]+', instructions):
             text = re.sub(r'^\s*(?:\d+[.)]|[-*•])\s*', '', segment).strip()
-            if 9 <= len(text) <= 260:
+            if 9 <= len(text) <= 260 and not (word_limits(text) and len(text.split()) <= 12):
                 clauses.append(text)
         # Never claim to establish a semantic requirement from keyword matching alone.
         for i, requirement in enumerate(clauses[:15], 1):
@@ -207,7 +316,9 @@ def evaluate(payload):
     requested = payload.get('checks', [])
     checks = set(requested) & set(CHECK_NAMES) if isinstance(requested, list) else set()
     if not checks: raise ValueError('Select at least one check.')
-    rules = local_checks(instructions, draft, checks)
+    issues = []
+    rules = local_checks(instructions, draft, checks, issues)
+    issues = [i for i in issues if all(quote_exists(instructions, p) for p in i['passages'])]
     needs_ai = bool(checks - {'checkWordCount'})
     configured = ai_ready()
     notes, summary, model, seconds = [], '', '', None
@@ -242,7 +353,7 @@ def evaluate(payload):
         notes.append('AI checker is not configured. Content-related items are marked Needs review rather than guessed.')
     for r in rules:
         if r['check'] == 'checkWordCount': r['source'] = 'Python word count'
-    return {'results': rules, 'notes': notes, 'ai_enabled': configured, 'summary': summary, 'model': model, 'seconds': seconds,
+    return {'results': rules, 'notes': notes, 'instruction_issues': issues, 'ai_enabled': configured, 'summary': summary, 'model': model, 'seconds': seconds,
             'counts': {s: sum(r['status'] == s for r in rules) for s in STATUS}, 'run_id': str(uuid.uuid4())}
 
 

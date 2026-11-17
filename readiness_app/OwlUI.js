@@ -75,6 +75,12 @@ function display(data,old){
  summary.append(elt('p','provenance',data.model?`Live result from Purdue GenAI · model ${data.model} · ${data.seconds} s. Quotations were checked against the draft; word count is calculated in Python.`:'Local-only evaluation: no AI model was called. Content findings are placeholders marked Needs review.'));
  if((data.notes||[]).length){const d=elt('details','notes');d.append(elt('summary','',`Validation notes (${data.notes.length})`));data.notes.forEach(note=>d.append(elt('p','',note)));summary.append(d);}
  root.append(summary);
+ const issues=data.instruction_issues||[];
+ if(issues.length){const box=elt('section','instruction-issues');box.append(elt('h3','',`Instruction issues (${issues.length})`));
+  for(const issue of issues){const it=elt('div','issue-item');it.append(elt('strong','',issue.title));
+   issue.passages.forEach(p=>it.append(elt('p','evidence',`From the instructions: “${p}”`)));
+   it.append(elt('p','',issue.explanation));if(issue.next_action)it.append(elt('p','next-action',`Next: ${issue.next_action}`));box.append(it);}
+  root.append(box);}
  const oldMap=new Map((old?.results||[]).map(r=>[r.id+'|'+r.check,r.status]));
  const groups=['Missing','Needs review','Present','Not evaluated'];
  for(const status of groups){const rows=data.results.filter(r=>r.status===status);if(!rows.length)continue;

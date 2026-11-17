@@ -7,6 +7,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "readiness_app"))
 import server  # noqa: E402
 
+FIX = Path(__file__).resolve().parents[1] / "fixtures" / "readiness"
+
 INSTRUCTIONS = ("Your summary must be between 150 and 250 words.\n"
                 "1. Identify the article's authors and publication year in the first sentence.\n"
                 "4. State at least one limitation of the study.")
@@ -39,6 +41,80 @@ class WordCount(unittest.TestCase):
     def test_no_limit_is_not_evaluated(self):
         rows = server.local_checks("Write about feedback.", DRAFT, {"checkWordCount"})
         self.assertEqual(rows[0]["status"], "Not evaluated")
+
+
+LIMITATION = "4. State at least one limitation of the study."
+
+
+def word_row(instructions, draft=DRAFT):
+    out = run([item("R4", "State a limitation", "State at least one limitation of the study", "Missing")],
+              draft=draft, instructions=instructions)
+    return next(r for r in out["results"] if r["check"] == "checkWordCount"), out
+
+
+class InstructionIssues(unittest.TestCase):
+    def test_incompatible_limits_are_a_conflict_and_content_still_runs(self):
+        text = "Write 500–600 words.\nThe same submission must be at least 800 words.\n" + LIMITATION
+        wc, out = word_row(text)
+        self.assertEqual(wc["status"], "Needs review")
+        self.assertIn("16 words", wc["explanation"])
+        [issue] = out["instruction_issues"]
+        self.assertEqual(issue["kind"], "conflict")
+        self.assertEqual(issue["passages"], ["Write 500–600 words.", "The same submission must be at least 800 words."])
+        self.assertTrue(all(p in text for p in issue["passages"]))
+        self.assertIn("instructor", issue["next_action"])
+        self.assertEqual(next(r for r in out["results"] if r["id"] == "R4")["status"], "Missing")
+
+    def test_demo_fixture_conflict(self):
+        text = (FIX / "instruction_conflicts" / "assignment_instructions_conflicting_limits.txt").read_text(encoding="utf-8")
+        wc, out = word_row(text, draft=(FIX / "draft_2_okay.txt").read_text(encoding="utf-8"))
+        self.assertEqual(wc["status"], "Needs review")
+        self.assertIn("155 words", wc["explanation"])
+        self.assertEqual(out["instruction_issues"][0]["passages"],
+                         ["Your summary must be between 150 and 250 words.",
+                          "Length note: the same summary must be at least 300 words."])
+
+    def test_compatible_minimum_and_maximum(self):
+        wc, out = word_row("Your essay must be at least 10 words. It must be no more than 20 words.\n" + LIMITATION)
+        self.assertEqual(wc["status"], "Present")
+        self.assertIn("10–20", wc["explanation"])
+        self.assertEqual(out["instruction_issues"], [])
+
+    def test_abstract_and_main_text_limits_are_not_a_conflict(self):
+        wc, out = word_row("The abstract must be at most 150 words.\nThe main text must be between 2,000 and 2,500 words.\n" + LIMITATION)
+        self.assertEqual(wc["status"], "Not evaluated")
+        self.assertIn("applies to the abstract", wc["explanation"])
+        self.assertEqual(out["instruction_issues"], [])
+
+    def test_recommendation_does_not_conflict_with_mandatory_maximum(self):
+        wc, out = word_row("We recommend at most 5 words. Your summary must not exceed 20 words.\n" + LIMITATION)
+        self.assertEqual(wc["status"], "Present")
+        self.assertIn("at most 20", wc["explanation"])
+        self.assertIn("recommended", wc["explanation"])
+        self.assertEqual(out["instruction_issues"], [])
+
+    def test_explicit_replacement_uses_the_later_limit(self):
+        wc, out = word_row("Write 500–600 words.\nCorrection: the submission must be between 10 and 20 words instead.\n" + LIMITATION)
+        self.assertEqual(wc["status"], "Present")
+        self.assertEqual([i["kind"] for i in out["instruction_issues"]], ["replaced"])
+
+    def test_unclear_precedence_is_not_called_a_conflict(self):
+        for text in ("Write 500–600 words.\nThe earlier limit was replaced. The submission must be at least 800 words.",
+                     "Write 500–600 words. Your revised draft must be at least 800 words."):
+            wc, out = word_row(text + "\n" + LIMITATION)
+            self.assertEqual(wc["status"], "Needs review")
+            self.assertEqual([i["kind"] for i in out["instruction_issues"]], ["unclear"])
+
+    def test_mandatory_wording_is_not_mistaken_for_advice_or_a_minimum(self):
+        self.assertEqual(server.word_rule("Students may not exceed 600 words.")[0], (None, 600))
+        self.assertEqual(server.word_rule("Write no more than 600 words.")[0], (None, 600))
+        self.assertEqual(server.word_rule("Write fewer than 300 words. Write no fewer than 400 words.")[0], "conflict")
+
+    def test_issue_with_unverifiable_passage_is_dropped(self):
+        with mock.patch.object(server, "quote_exists", side_effect=lambda text, quote: False):
+            out = server.evaluate({"instructions": "Write 500–600 words.\nYou must write at least 800 words.",
+                                   "draft": DRAFT, "checks": ["checkWordCount"]})
+        self.assertEqual(out["instruction_issues"], [])
 
 
 class ModelValidation(unittest.TestCase):

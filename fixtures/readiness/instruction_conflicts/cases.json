@@ -1,0 +1,52 @@
+{
+  "label": "SYNTHETIC instruction-conflict cases for readiness_app/. Expectations written 2026-11-17 before running them through the app.",
+  "draft": "draft_2_okay.txt (155 words)",
+  "checks": [
+    "checkWordCount",
+    "checkContent"
+  ],
+  "cases": [
+    {
+      "case": "real_conflict",
+      "instructions_file": "instruction_conflicts/assignment_instructions_conflicting_limits.txt",
+      "about": "Demo case. 150-250 words and 'the same summary must be at least 300 words' cannot both be met.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict"
+    },
+    {
+      "case": "real_conflict_brief_example",
+      "instructions": "Write 500–600 words.\nThe same submission must be at least 800 words.\nState at least one limitation of the study.\n",
+      "about": "The example from the meeting brief, verbatim.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict"
+    },
+    {
+      "case": "compatible_min_and_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be at least 150 words. It must be no more than 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A minimum and a maximum in separate sentences form one range, not a conflict.",
+      "expected_word_count": "Present",
+      "expected_issue": null
+    },
+    {
+      "case": "abstract_vs_main_text",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. The abstract must be at most 50 words. The main text must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "Limits for different parts of the document. Not a conflict; Python cannot count sections separately, so length is not judged.",
+      "expected_word_count": "Not evaluated",
+      "expected_issue": null
+    },
+    {
+      "case": "recommendation_vs_mandatory_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. We recommend at most 120 words. Your summary must not exceed 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A recommendation is not enforced and does not conflict with the mandatory maximum.",
+      "expected_word_count": "Present",
+      "expected_issue": null
+    },
+    {
+      "case": "explicit_replacement",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 100 and 120 words.\nCorrection: the summary must be between 150 and 250 words instead.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "The later limit explicitly replaces the earlier one, so it is used and no conflict is reported.",
+      "expected_word_count": "Present",
+      "expected_issue": "replaced"
+    }
+  ]
+}

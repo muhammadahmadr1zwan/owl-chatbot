@@ -447,3 +447,7 @@ input:focus-visible {
 .next-action {color:#202124 !important;font-weight:bold;}
 .more summary, .notes summary {cursor:pointer;color:#62676b;font-size:13px;margin-top:6px;}
 .more p {font-size:13px;}
+.instruction-issues {border:1px solid #bfd2e8;background:#eef4fb;border-radius:10px;padding:18px;margin-bottom:18px;}
+.instruction-issues h3 {color:#364f68;margin-top:0;}
+.issue-item + .issue-item {margin-top:14px;}
+.issue-item p {margin:5px 0 0;color:#555;line-height:1.45;}
