@@ -46,3 +46,32 @@ Use **Snipping Tool → Record** (Win + Shift + R), select only the browser page
 | 2:45 | — | "Current limits: one checker call per run, no OCR, disabled checks and second reviewer not available yet. Next we test on real course assignments." |
 
 Say only what the screen actually shows; if a status differs from the script, describe the real one.
+
+## Revised demo: ordinary case, then conflicting instructions (2–3 minutes)
+
+Requested by Dr. Uslu on November 3: start with an ordinary student task, then show a tricky case. Needs your own Purdue GenAI key in `.env`.
+
+Automatic (preferred), with the server running, from the repository root:
+
+```powershell
+py -m pip install playwright imageio-ffmpeg
+py -m playwright install chromium ffmpeg
+py experiments/record_conflict_demo.py
+```
+
+It writes `demos/assignment_readiness_instruction_conflicts.mp4` and stops with an error, producing no video, if the model call fails.
+Model waits over 3 s are sped up 6× and labeled "Processing wait shortened (actual wait N s)". Watch the MP4 once before sharing it.
+
+Manual, same recording tools as above:
+
+| Time | Do | Say |
+|---|---|---|
+| 0:00 | Empty page; point at the green checker line. | "Same checker as last time, live on Purdue GenAI. First an ordinary student task, then a tricky one. Examples are synthetic." |
+| 0:10 | Instructions → Upload file → `fixtures/readiness/assignment_instructions.txt`; Student Draft → Upload file → `fixtures/readiness/draft_2_okay.txt`. | "A 150–250 word summary with five required elements. This draft never states a limitation." |
+| 0:30 | Click **Check Assignment**. | "Word count is computed in Python; required content goes to the model." |
+| 0:50 | Point at **Meet the word limit** and the limitation item. | Read the real statuses. October 27 result: 155 words Present; Limitation statement Missing. |
+| 1:10 | Add the limitation sentence (see the table above) to the draft's extracted text; **Check Assignment**. | Read the real change. October 27 result: "Changed: Missing → Present". |
+| 1:30 | **Start Over**. Instructions → `fixtures/readiness/instruction_conflicts/assignment_instructions_conflicting_limits.txt`; draft → `draft_2_okay.txt`. Scroll the extracted instructions to the last line. | "Same assignment, one added line: the same summary must be at least 300 words. That can't be met together with 150–250." |
+| 1:50 | **Check Assignment**. Point at **Instruction issues (1)** → **Conflicting word limits**. | "Both passages are quoted exactly, with one explanation and one action: ask the instructor. It doesn't pick a limit." |
+| 2:10 | Point at **Meet the word limit** (Needs review, 155 words) and the limitation item. | "The count is still shown, but compliance waits for clarification. Unrelated checks still run." |
+| 2:25 | — | "It only checks word limits for the whole submission. Section limits, recommendations and explicit replacements are not called conflicts. Other contradictions are future work." |

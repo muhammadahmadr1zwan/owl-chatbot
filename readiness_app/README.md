@@ -16,6 +16,7 @@ Open **http://127.0.0.1:8000/** in your browser. Do not open `index.html` by dou
 - Paste or upload TXT, text-based PDF, or DOCX for instructions and student draft.
 - Inspect/edit the extracted text, select checks, and run the evaluation.
 - Word-count checks produce actual results for supported min/max/range instructions.
+- Two mandatory whole-submission word limits that cannot both be met are shown under **Instruction issues** with both passages; word count is then Needs review. See the repository README for which wordings are and are not treated as a conflict.
 - Content requirements are separated heuristically and marked **Needs review**, NOT falsely labeled Present/Missing.
 - Compare changed statuses when revising inputs and checking again; results are marked outdated after edits.
 - Image-only PDFs are not OCRed. Upload text-based files instead.

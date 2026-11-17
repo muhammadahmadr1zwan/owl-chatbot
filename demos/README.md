@@ -1,3 +1,14 @@
+# Revised demo: ordinary case, then conflicting instructions (November 17, 2026)
+
+No revised video recorded after the November 3 meeting was found in this repository or on its GitHub branches. Whether one was recorded or sent elsewhere is unverified.
+
+- `assignment_readiness_instruction_conflicts_LOCAL_ONLY.mp4` (1:48, 1920×1080, not in git): recorded November 17 with
+  `python experiments/record_conflict_demo.py --local-only` on a machine **without** a Purdue GenAI key. Every caption is
+  prefixed "LOCAL-ONLY RUN, NO AI MODEL CALLED". Word count and the Instruction issues box are real Python results; the content
+  items are placeholders marked Needs review, and the limitation revise-and-recheck step is skipped. It is not the live revised demo.
+  Wait log: `assignment_readiness_instruction_conflicts_LOCAL_ONLY_timeline.json` (no model waits).
+- The live version, `assignment_readiness_instruction_conflicts.mp4`, has **not** been recorded yet. Steps: `RECORDING_GUIDE.md`, section "Revised demo".
+
 # Assignment readiness demo (October 27, 2026)
 
 Video (OneDrive): https://purdue0-my.sharepoint.com/:v:/g/personal/rizwan0_purdue_edu/IQDtKE2grRWhRLjg1TTr9-hsAYPda7GJBOJk1ygxBh5ts7E?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=4IQ7xb
