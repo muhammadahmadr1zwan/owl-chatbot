@@ -1,0 +1,817 @@
+{
+  "run_at": "2026-11-17T09:33:44+00:00",
+  "content_checker": "local only (no AI model configured; content items are placeholders)",
+  "runs": [
+    {
+      "case": "ordinary_okay_draft",
+      "instructions_file": "assignment_instructions.txt",
+      "about": "Unchanged readiness flow: the original synthetic assignment.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: 150–250 words.",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and ",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 1,
+          "Not evaluated": 0,
+          "Needs review": 8
+        },
+        "run_id": "9210853e-20b4-461d-902d-195dfc99aba8"
+      },
+      "actual_word_count": "Present",
+      "actual_issues": [],
+      "match": true
+    },
+    {
+      "case": "real_conflict",
+      "instructions_file": "instruction_conflicts/assignment_instructions_conflicting_limits.txt",
+      "about": "Demo case. 150-250 words and 'the same summary must be at least 300 words' cannot both be met.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n\nLength note: the same summary must be at least 300 words.\n",
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Needs review",
+            "explanation": "Draft: 155 words. The instructions state word limits that cannot both be met, so length was not judged.",
+            "evidence": "",
+            "next_action": "Ask your instructor which word limit applies.",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and ",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [
+          {
+            "kind": "conflict",
+            "title": "Conflicting word limits",
+            "passages": [
+              "Your summary must be between 150 and 250 words.",
+              "Length note: the same summary must be at least 300 words."
+            ],
+            "explanation": "These limits apply to the same submission but cannot both be met: 150–250 words versus at least 300 words.",
+            "next_action": "Ask your instructor which word limit applies before revising for length."
+          }
+        ],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 0,
+          "Not evaluated": 0,
+          "Needs review": 9
+        },
+        "run_id": "2e2ee431-25af-4ab0-9d8d-0e895b194e5b"
+      },
+      "actual_word_count": "Needs review",
+      "actual_issues": [
+        "conflict"
+      ],
+      "match": true
+    },
+    {
+      "case": "real_conflict_brief_example",
+      "instructions": "Write 500–600 words.\nThe same submission must be at least 800 words.\nState at least one limitation of the study.\n",
+      "about": "The example from the meeting brief, verbatim.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict",
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Needs review",
+            "explanation": "Draft: 155 words. The instructions state word limits that cannot both be met, so length was not judged.",
+            "evidence": "",
+            "next_action": "Ask your instructor which word limit applies.",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [
+          {
+            "kind": "conflict",
+            "title": "Conflicting word limits",
+            "passages": [
+              "Write 500–600 words.",
+              "The same submission must be at least 800 words."
+            ],
+            "explanation": "These limits apply to the same submission but cannot both be met: 500–600 words versus at least 800 words.",
+            "next_action": "Ask your instructor which word limit applies before revising for length."
+          }
+        ],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 0,
+          "Not evaluated": 0,
+          "Needs review": 2
+        },
+        "run_id": "5fc830d4-2ae6-4688-9e09-517b179c83b6"
+      },
+      "actual_word_count": "Needs review",
+      "actual_issues": [
+        "conflict"
+      ],
+      "match": true
+    },
+    {
+      "case": "compatible_min_and_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be at least 150 words. It must be no more than 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A minimum and a maximum in separate sentences form one range, not a conflict.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: 150–250 words.",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be at least 150 wor",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 1,
+          "Not evaluated": 0,
+          "Needs review": 8
+        },
+        "run_id": "b318fc30-f1eb-4de9-9186-a67b6096df68"
+      },
+      "actual_word_count": "Present",
+      "actual_issues": [],
+      "match": true
+    },
+    {
+      "case": "abstract_vs_main_text",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. The abstract must be at most 50 words. The main text must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "Limits for different parts of the document. Not a conflict; Python cannot count sections separately, so length is not judged.",
+      "expected_word_count": "Not evaluated",
+      "expected_issue": null,
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Word count",
+            "status": "Not evaluated",
+            "explanation": "Draft: 155 words. No required word limit for the whole submission was found, so length was not judged. Not judged: at most 50 words (applies to the abstract); 150–250 words (applies to the main text).",
+            "evidence": "",
+            "next_action": "If a section has its own limit, check that section's length separately.",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. The abstract must be at most 50 words",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 0,
+          "Not evaluated": 1,
+          "Needs review": 8
+        },
+        "run_id": "25e74727-43af-40e7-bfcb-dd7b89250e6d"
+      },
+      "actual_word_count": "Not evaluated",
+      "actual_issues": [],
+      "match": true
+    },
+    {
+      "case": "recommendation_vs_mandatory_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. We recommend at most 120 words. Your summary must not exceed 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A recommendation is not enforced and does not conflict with the mandatory maximum.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: at most 250 words. Not judged: at most 120 words (recommended).",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. We recommend at most 120 words. Your ",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 1,
+          "Not evaluated": 0,
+          "Needs review": 8
+        },
+        "run_id": "cce3efc2-e51b-4762-9396-cfe7e9ae6963"
+      },
+      "actual_word_count": "Present",
+      "actual_issues": [],
+      "match": true
+    },
+    {
+      "case": "explicit_replacement",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 100 and 120 words.\nCorrection: the summary must be between 150 and 250 words instead.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "The later limit explicitly replaces the earlier one, so it is used and no conflict is reported.",
+      "expected_word_count": "Present",
+      "expected_issue": "replaced",
+      "wall_seconds": 0.0,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: 150–250 words.",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          },
+          {
+            "id": "content-1",
+            "check": "checkContent",
+            "requirement": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-2",
+            "check": "checkContent",
+            "requirement": "Read the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 100 and ",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-3",
+            "check": "checkContent",
+            "requirement": "Your summary must:",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-4",
+            "check": "checkContent",
+            "requirement": "Identify the article's authors and publication year in the first sentence.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-5",
+            "check": "checkContent",
+            "requirement": "Describe the study's method, including who participated and what the researchers compared.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-6",
+            "check": "checkContent",
+            "requirement": "Report the study's main findings.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-7",
+            "check": "checkContent",
+            "requirement": "State at least one limitation of the study.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          },
+          {
+            "id": "content-8",
+            "check": "checkContent",
+            "requirement": "End with one sentence explaining why the findings matter for writing courses.",
+            "status": "Needs review",
+            "explanation": "Requirement extracted from the instructions; substantive satisfaction needs model or human review.",
+            "evidence": "",
+            "next_action": "Review this requirement against the draft or configure an AI checker.",
+            "source": "local"
+          }
+        ],
+        "notes": [
+          "AI checker is not configured. Content-related items are marked Needs review rather than guessed."
+        ],
+        "instruction_issues": [
+          {
+            "kind": "replaced",
+            "title": "Earlier word limit replaced",
+            "passages": [
+              "Your summary must be between 100 and 120 words.",
+              "Correction: the summary must be between 150 and 250 words instead."
+            ],
+            "explanation": "The instructions say the later limit replaces the earlier one, so 150–250 words is used.",
+            "next_action": ""
+          }
+        ],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Missing": 0,
+          "Present": 1,
+          "Not evaluated": 0,
+          "Needs review": 8
+        },
+        "run_id": "deba28ac-ca1c-4eeb-8331-aeaaae2b4409"
+      },
+      "actual_word_count": "Present",
+      "actual_issues": [
+        "replaced"
+      ],
+      "match": true
+    }
+  ]
+}
