@@ -126,7 +126,7 @@ $('checkButton').addEventListener('click',async()=>{
 });
 let aiEnabled=false;
 fetch('/api/health').then(r=>r.json()).then(h=>{aiEnabled=h.ai_enabled;
- $('checkerStatus').textContent=h.ai_enabled?`AI checker: ${h.service} · model ${h.model}`:'AI checker: not configured. Only word count gives real results; content items will be Needs review.';
+ $('checkerStatus').textContent=h.ai_enabled?`AI checker: ${h.service} · model ${h.model}`:`AI checker not available: ${h.ai_problem||'not configured.'} Only word count gives real results; content items will be Needs review.`;
  $('checkerStatus').classList.toggle('offline',!h.ai_enabled);
 }).catch(()=>{$('checkerStatus').textContent='AI checker status unavailable: the local server is not responding.';$('checkerStatus').classList.add('offline');});
 $('resetButton').addEventListener('click',()=>{

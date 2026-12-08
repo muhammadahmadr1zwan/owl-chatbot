@@ -23,7 +23,14 @@ def load_env_files():
     """Read KEY=VALUE lines from readiness_app/.env and the repository .env (both gitignored); real env vars win."""
     for path in (ROOT / '.env', ROOT.parent / '.env'):
         if not path.is_file(): continue
-        for line in path.read_text(encoding='utf-8').splitlines():
+        raw = path.read_bytes()
+        # Notepad can save UTF-8 with a BOM, and `echo KEY=... > .env` in Windows PowerShell 5 writes UTF-16.
+        try:
+            text = raw.decode('utf-16') if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            print(f'Could not read {path} (unknown text encoding). Re-save it in Notepad as UTF-8.')
+            continue
+        for line in text.splitlines():
             key, sep, value = line.strip().partition('=')
             if sep and key and not key.startswith('#') and key.strip() not in os.environ:
                 os.environ[key.strip()] = value.strip().strip('"').strip("'")
@@ -37,20 +44,34 @@ def ai_config():
     return base, key, model
 
 
+AI_PROBLEM = ''   # why the AI checker is unavailable, shown in the terminal and on the page
+
+
+def ai_problem(message):
+    global AI_PROBLEM
+    AI_PROBLEM = message
+    print(message)
+    return ''
+
+
 def resolve_model():
     """Use the configured model ID, or the first preferred ID the service lists as accessible. Never guesses."""
     base, key, model = ai_config()
-    if not key: return ''
+    if not key: return ai_problem('No GENAI_API_KEY found in the .env file in the repository root.')
     if model: return model
     try:
         req = Request(base + '/models', headers={'Authorization': 'Bearer ' + key})
         with urlopen(req, timeout=30) as response: listed = json.load(response)
         ids = {m.get('id') for m in listed.get('data', []) if isinstance(m, dict)}
+    except HTTPError as exc:
+        if exc.code in (401, 403):
+            return ai_problem(f'Purdue GenAI rejected the API key (HTTP {exc.code}). Check GENAI_API_KEY in .env, or create a new key.')
+        return ai_problem(f'Could not list models: Purdue GenAI returned HTTP {exc.code}.')
     except Exception as exc:
-        print('Could not list models:', type(exc).__name__)
-        return ''
+        return ai_problem(f'Could not reach Purdue GenAI ({type(exc).__name__}). Check the internet connection, then restart the server.')
     found = next((m for m in PREFERRED_MODELS if m in ids), '')
     if found: os.environ['OWL_AI_MODEL'] = found
+    else: ai_problem('None of the preferred models is available to this key. Set OWL_AI_MODEL to an id from /api/models.')
     return found
 
 
@@ -371,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == '/api/health':
             base, _, model = ai_config()
-            return self.send(200, {'status':'ok', 'ai_enabled': ai_ready(), 'model': model,
+            return self.send(200, {'status':'ok', 'ai_enabled': ai_ready(), 'model': model, 'ai_problem': AI_PROBLEM,
                                    'service': 'Purdue GenAI' if base == PURDUE_GENAI_BASE_URL else base})
         public = {'/':'index.html','/index.html':'index.html','/style.css':'style.css','/OwlUI.js':'OwlUI.js'}
         if path not in public: return self.send(404, {'error':'Not found.'})
@@ -405,8 +426,12 @@ if __name__ == '__main__':
     load_env_files()
     resolve_model()
     base, key, model = ai_config()
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    except OSError as exc:
+        raise SystemExit(f'Port {port} is already in use or blocked ({exc.strerror}). Close the other server window, '
+                         f'or start on another port: $env:PORT="8001"; py server.py')
     print(f'Assignment Readiness: http://127.0.0.1:{port}')
-    if ai_ready(): print(f'AI checker: {base} · model {model}')
-    elif not key: print('AI checker: not configured (set GENAI_API_KEY in .env); local checks only')
-    else: print('AI checker: no model available (set OWL_AI_MODEL); local checks only')
-    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
+    if ai_ready(): print(f'AI checker: {base} - model {model}')
+    else: print('AI checker: not available (see the message above); local checks only')
+    server.serve_forever()

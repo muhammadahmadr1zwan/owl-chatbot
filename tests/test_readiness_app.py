@@ -175,5 +175,50 @@ class Controls(unittest.TestCase):
             self.assertEqual(server.resolve_model(), "some-model")
 
 
+class Startup(unittest.TestCase):
+    """The .env file and key problems seen when teammates set up the app on Windows."""
+
+    def load(self, raw):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / "readiness_app"
+            app.mkdir()
+            (Path(tmp) / ".env").write_bytes(raw)
+            with mock.patch.object(server, "ROOT", app), mock.patch.dict("os.environ", {}, clear=True), \
+                 mock.patch("builtins.print"):
+                server.load_env_files()
+                return server.os.environ.get("GENAI_API_KEY")
+
+    def test_env_utf8(self):
+        self.assertEqual(self.load(b"GENAI_API_KEY=abc123\n"), "abc123")
+
+    def test_env_utf8_with_bom(self):
+        self.assertEqual(self.load(b"\xef\xbb\xbfGENAI_API_KEY=abc123\n"), "abc123")
+
+    def test_env_utf16_from_powershell_echo(self):
+        self.assertEqual(self.load("GENAI_API_KEY=abc123\r\n".encode("utf-16")), "abc123")
+
+    def test_env_unreadable_does_not_crash(self):
+        self.assertIsNone(self.load(b"\xff\x00\xd8GENAI"))
+
+    def resolve(self, error):
+        with mock.patch.dict("os.environ", {"GENAI_API_KEY": "k"}, clear=True), \
+             mock.patch.object(server, "urlopen", side_effect=error), mock.patch("builtins.print"):
+            self.assertEqual(server.resolve_model(), "")
+            return server.AI_PROBLEM
+
+    def test_rejected_key_says_so(self):
+        err = server.HTTPError("u", 401, "Unauthorized", {}, None)
+        self.assertIn("rejected the API key", self.resolve(err))
+
+    def test_unreachable_service_says_so(self):
+        self.assertIn("Could not reach Purdue GenAI", self.resolve(server.URLError("down")))
+
+    def test_missing_key_says_so(self):
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("builtins.print"):
+            server.resolve_model()
+        self.assertIn("No GENAI_API_KEY", server.AI_PROBLEM)
+
+
 if __name__ == "__main__":
     unittest.main()

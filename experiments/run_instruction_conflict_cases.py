@@ -7,6 +7,8 @@ Word count and instruction issues are computed in Python. Content results come f
 the server reports a configured model; otherwise they are local placeholders marked Needs review.
 """
 import json
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +19,17 @@ REPO = Path(__file__).resolve().parents[1]
 FIX = REPO / "fixtures" / "readiness"
 OUT = REPO / "experiments" / "output"
 BASE = "http://127.0.0.1:8000"
+# --name NAME writes experiments/output/NAME.json/.md, so a new run never overwrites a saved historical one
+NAME = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "instruction_conflict_cases"
+
+
+def revision():
+    try:
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "readiness_app"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        return rev + (" + uncommitted changes in readiness_app/" if dirty else "")
+    except OSError:
+        return "unknown"
 
 
 def check(instructions, draft):
@@ -54,10 +67,11 @@ def main():
 
     stamp = datetime.now().astimezone().isoformat(timespec="seconds")
     mode = f"Purdue GenAI, model {health['model']}" if health["ai_enabled"] else "local only (no AI model configured; content items are placeholders)"
-    (OUT / "instruction_conflict_cases.json").write_text(json.dumps({"run_at": stamp, "content_checker": mode, "runs": runs},
-                                                                    indent=2, ensure_ascii=False), encoding="utf-8")
+    rev = revision()
+    (OUT / f"{NAME}.json").write_text(json.dumps({"run_at": stamp, "revision": rev, "content_checker": mode, "runs": runs},
+                                                 indent=2, ensure_ascii=False), encoding="utf-8")
     lines = ["# readiness_app: instruction-conflict cases through POST /api/check", "",
-             f"- {spec['label']}", f"- Run at: {stamp}", f"- Content checker: {mode}",
+             f"- {spec['label']}", f"- Run at: {stamp}", f"- Code revision: {rev}", f"- Content checker: {mode}",
              f"- Draft for every case: fixtures/readiness/{spec['draft']}. Cases: `fixtures/readiness/instruction_conflicts/cases.json`.",
              f"- Word count and instruction issues matched expectations in {sum(r.get('match', False) for r in runs)} of {len(runs)} cases.", ""]
     for r in runs:
@@ -76,7 +90,8 @@ def main():
         others = [x for x in r["response"]["results"] if x["check"] != "checkWordCount"]
         lines += [f"Other checks still returned {len(others)} content items "
                   f"({', '.join(f'{s}: {sum(x['status'] == s for x in others)}' for s in ('Present', 'Missing', 'Needs review') if any(x['status'] == s for x in others))}).", ""]
-    (OUT / "instruction_conflict_cases.md").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / f"{NAME}.md").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote", OUT / f"{NAME}.md")
 
 
 if __name__ == "__main__":

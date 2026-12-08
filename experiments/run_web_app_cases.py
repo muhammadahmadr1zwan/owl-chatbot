@@ -5,6 +5,7 @@ Then:                 python experiments/run_web_app_cases.py
 Writes experiments/output/web_app_cases.json and .md. Findings are saved exactly as returned.
 """
 import json
+import subprocess
 import sys
 import time
 import urllib.error
@@ -16,6 +17,17 @@ REPO = Path(__file__).resolve().parents[1]
 FIX = REPO / "fixtures" / "readiness"
 OUT = REPO / "experiments" / "output"
 URL = "http://127.0.0.1:8000/api/check"
+# --name NAME writes experiments/output/NAME.json/.md, so a new run never overwrites a saved historical one
+NAME = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "web_app_cases"
+
+
+def revision():
+    try:
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "readiness_app"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        return rev + (" + uncommitted changes in readiness_app/" if dirty else "")
+    except OSError:
+        return "unknown"
 LIMITATION_SENTENCE = ("One limitation is that the study included only one course at one university, "
                        "so the results may not generalize.")
 
@@ -59,7 +71,7 @@ def main():
                   okay[3] + "\n\n" + LIMITATION_SENTENCE))
     rescore = "--rescore" in sys.argv
     if rescore:
-        saved = json.loads((OUT / "web_app_cases.json").read_text(encoding="utf-8"))
+        saved = json.loads((OUT / f"{NAME}.json").read_text(encoding="utf-8"))
         stamp, saved_runs = saved["run_at"], {r["case"]: r for r in saved["runs"]}
     for name, label, expected, draft in cases:
         if rescore:
@@ -77,10 +89,12 @@ def main():
         print(name, "->", data.get("error") or f"{sum(c['match'] for c in run['comparison'])}/{len(run['comparison'])} match, {wall} s")
 
     if not rescore:
-        stamp = datetime.now().isoformat(timespec="seconds")
-    (OUT / "web_app_cases.json").write_text(json.dumps({"run_at": stamp, "endpoint": URL, "runs": runs}, indent=1, ensure_ascii=False), encoding="utf-8")
+        stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    rev = saved.get("revision", "not recorded") if rescore else revision()
+    (OUT / f"{NAME}.json").write_text(json.dumps({"run_at": stamp, "revision": rev, "endpoint": URL, "runs": runs}, indent=1, ensure_ascii=False), encoding="utf-8")
     lines = ["# readiness_app: synthetic cases through POST /api/check (live)", "",
-             f"- {spec['label']}", f"- Run at: {stamp}", f"- Expectations: `fixtures/readiness/expected_findings_web_app.json` ({spec['written']})"]
+             f"- {spec['label']}", f"- Run at: {stamp}", f"- Code revision: {rev}",
+             f"- Expectations: `fixtures/readiness/expected_findings_web_app.json` ({spec['written']})"]
     if spec.get("amendment"):
         lines.append(f"- Matcher amendment: {spec['amendment']}")
     lines.append("")
@@ -102,8 +116,8 @@ def main():
         if data["notes"]:
             lines += ["", "Validation notes:"] + [f"- {x}" for x in data["notes"]]
         lines.append("")
-    (OUT / "web_app_cases.md").write_text("\n".join(lines), encoding="utf-8")
-    print("wrote", OUT / "web_app_cases.md")
+    (OUT / f"{NAME}.md").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote", OUT / f"{NAME}.md")
 
 
 if __name__ == "__main__":
