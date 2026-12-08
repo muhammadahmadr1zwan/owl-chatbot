@@ -2,20 +2,18 @@
 
 **Deadline: Sunday, December 13, 2026.** Required: (1) source code on GitHub, shared with Dr. Uslu; (2) a 3–5 page report with the sections Abstract; Introduction; Methodology; Results; Conclusions, limitations, and future work. Optional: (3) a ~30-second screen-recorded pitch video.
 
-**Still to confirm: who sends the final submission to Dr. Uslu, and through which channel** (email, Brightspace, other). Nobody has been assigned yet.
+**Submission:** Muhammad emails Dr. Uslu on December 8 with the repository link, the report PDF and the pitch video attached (draft email below). The November 18-style team presentation was cancelled; nobody presents.
 
 ## GitHub status (exact)
 
 | | Where | State |
 |---|---|---|
-| Repository | https://github.com/muhammadahmadr1zwan/owl-chatbot | Public. Collaborators: `muhammadahmadr1zwan`, `2KTay`. Dr. Uslu is not a collaborator. |
-| GitHub `main` | `b4672f8` (October 28) | Does **not** contain the conflict check, the December 8 fixes, the report, or this file. |
+| Repository | https://github.com/muhammadahmadr1zwan/owl-chatbot | Public, so the link is enough for Dr. Uslu to read it. Collaborators: `muhammadahmadr1zwan`, `2KTay`. |
+| GitHub `main` | pushed December 8 | Fast-forwarded to `final-submission-2026-12`: conflict check, December 8 fixes, report, results, this file. |
+| GitHub `final-submission-2026-12` | pushed December 8 | Same commits as `main`. |
 | GitHub `cursor/meeting-2026-11-18-handoff-04b0` | `c419c7b` (November 17) | November 18 meeting version. |
-| Local branch `final-submission-2026-12` | Muhammad's laptop, `C:\Users\Ahmad\owl-chatbot-nov18` | **Not pushed.** Everything below is on this branch only. `main` is its ancestor, so it fast-forwards. |
 
-Until Muhammad pushes, nothing on this branch is visible to Dr. Uslu or to the team.
-
-### Review and push (Muhammad, before December 9)
+### Review and push (done December 8; kept for reference)
 
 ```powershell
 cd C:\Users\Ahmad\owl-chatbot-nov18
@@ -43,7 +41,7 @@ git push origin main
 git checkout final-submission-2026-12
 ```
 
-Sharing with Dr. Uslu: the repository is public, so the link is enough to read it. If he wants collaborator access, add him under Settings → Collaborators (his GitHub username is needed; we do not have it).
+Sharing with Dr. Uslu: the repository is public, so the link is enough to read it.
 
 ## Tested revision and what was verified
 
@@ -120,11 +118,9 @@ Do not claim guaranteed grades, perfect accuracy, real users, or that it beats o
 
 | Owner | Task | By |
 |---|---|---|
-| Muhammad | Review the branch, run the push commands above, make it `main`, and send the team message below. | Before leaving December 9 |
-| Muhammad | Confirm whether Dr. Uslu needs collaborator access (and his GitHub username). | December 9 |
-| Yassir | Pull `main` after the push, run the app on your laptop with your own key, one live check. Report any startup message (the README table says what each means). Optional: record the 30-second pitch. | December 11 |
-| Taemoor | Check the report: page count (4), every number in Tables 1–2 against the files named in Results, section titles. Track any edits; confirm submission. | December 12 |
-| Team | Decide who sends the final submission and how. | December 10 |
+| Muhammad | Send the submission email below (repository link, report PDF and pitch video attached) and the team message. | December 8 |
+| Yassir | Pull `main`, run the app on your laptop with your own key, one live check. Report any startup message (the README table says what each means). | December 11 |
+| Taemoor | Read the report once more (4 pages; Tables 1–2 against the files named in Results). If Dr. Uslu asks for changes, edit `docs/report/build_report.py` and rebuild. | If asked |
 
 Purdue GenAI access after graduation is unresolved; it is not needed for the submission.
 
@@ -132,19 +128,19 @@ Purdue GenAI access after graduation is unresolved; it is not needed for the sub
 
 > Hi Yassir and Taemoor,
 >
-> The final version is on GitHub `main` (pushed [date/time]). Everything is in the repo: the report is `docs/report/Purdue_OWL_Academic_Assistant_Final_Report.pdf` (4 pages), and `docs/final_handoff.md` lists what was tested and what is left.
+> The final version is on GitHub `main`, and I sent the submission to Dr. Uslu tonight: the repository link, the 4-page report (`docs/report/Purdue_OWL_Academic_Assistant_Final_Report.pdf`) and a 30-second pitch video. `docs/final_handoff.md` lists what was tested. Since the meeting was cancelled, there's nothing to present.
 >
-> - Yassir: please pull `main`, run the app with your own key (README → "Run it"), do one live check, and tell me any message you see at startup. The page now says why the AI checker is not available. The 30-second pitch is optional; the script is in the handoff.
-> - Taemoor: please check the report's page count and that the numbers in Tables 1 and 2 match the files named in Results.
+> - Yassir: when you have a minute, pull `main`, run the app with your own key (README → "Run it"), do one live check, and tell me any message you see at startup. The page now says why the AI checker is not available.
+> - Taemoor: if Dr. Uslu asks for report changes, the text is in `docs/report/build_report.py`.
 >
 > Purdue GenAI was timing out on and off on December 8. If a check shows "Processing error", wait a minute and try again. That's expected and nothing is faked.
 >
-> Who sends the final submission to Dr. Uslu, and how? The deadline is Sunday, December 13. I'm away from December 9.
+> I'm away from December 9.
 >
 > Thanks!
 > Muhammad
 
-## Draft submission email to Dr. Uslu (not sent; send only after the push, by the agreed person)
+## Submission email to Dr. Uslu (Muhammad sends it)
 
 > Subject: Purdue OWL Academic Assistant: final submission
 >
@@ -154,7 +150,7 @@ Purdue GenAI access after graduation is unresolved; it is not needed for the sub
 >
 > - Source code: https://github.com/muhammadahmadr1zwan/owl-chatbot (branch `main`). Setup instructions for Windows and macOS/Linux are in the README.
 > - Report (4 pages): attached, and in the repository at `docs/report/Purdue_OWL_Academic_Assistant_Final_Report.pdf`.
-> - [Optional: 30-second pitch video: link]
+> - 30-second pitch video: attached.
 >
 > The app checks a draft against an assignment's explicit requirements using Purdue GenAI, computes word counts in Python, and flags conflicting word limits. The evaluation is small and synthetic, and the report describes its limits, including the Purdue GenAI timeouts we saw on December 8.
 >
