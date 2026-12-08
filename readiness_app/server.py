@@ -260,6 +260,8 @@ def local_checks(instructions, draft, checks, issues=None):
         clauses = []
         for segment in re.split(r'[\n;]+', instructions):
             text = re.sub(r'^\s*(?:\d+[.)]|[-*•])\s*', '', segment).strip()
+            # a lead-in such as "Your summary must:" or a title line such as "Assignment: ..." is not a requirement
+            if text.endswith(':') or re.match(r'assignment\s*:', text, re.I): continue
             if 9 <= len(text) <= 260 and not (word_limits(text) and len(text.split()) <= 12):
                 clauses.append(text)
         # Never claim to establish a semantic requirement from keyword matching alone.

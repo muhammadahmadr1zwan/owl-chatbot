@@ -169,6 +169,14 @@ class Controls(unittest.TestCase):
         self.assertEqual(out["model"], "")
         self.assertTrue(all(r["status"] == "Needs review" for r in out["results"]))
 
+    def test_without_model_titles_and_lead_ins_are_not_requirements(self):
+        text = (FIX / "assignment_instructions.txt").read_text(encoding="utf-8")
+        with mock.patch.object(server, "ai_ready", return_value=False):
+            out = server.evaluate({"instructions": text, "draft": DRAFT, "checks": ["checkContent"]})
+        reqs = [r["requirement"] for r in out["results"]]
+        self.assertFalse(any(r.startswith("Assignment:") or r.endswith(":") for r in reqs), reqs)
+        self.assertIn("State at least one limitation of the study.", reqs)
+
     def test_model_selection_env_override(self):
         with mock.patch.dict("os.environ", {"GENAI_API_KEY": "k", "OWL_AI_MODEL": "some-model"}, clear=True):
             self.assertEqual(server.ai_config(), (server.PURDUE_GENAI_BASE_URL, "k", "some-model"))

@@ -136,7 +136,7 @@ def main():
         pg.evaluate(f"document.documentElement.style.zoom = '{ZOOM}'")
         pg.wait_for_function("() => !document.querySelector('#checkerStatus').textContent.startsWith('Checking')")
         status_line = pg.inner_text("#checkerStatus")
-        live = "model" in status_line and "not configured" not in status_line
+        live = pg.evaluate("() => fetch('/api/health').then(r => r.json()).then(h => h.ai_enabled)")
         if live == local_only:
             raise RuntimeError(f"Checker status is '{status_line}'. Use --local-only only when no model is configured.")
         d = Demo(pg, "DEMO NOTE" if live else "LOCAL-ONLY RUN, NO AI MODEL CALLED")

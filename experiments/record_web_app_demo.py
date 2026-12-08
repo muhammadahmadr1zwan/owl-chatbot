@@ -103,7 +103,7 @@ def main():
         pg.evaluate(f"document.documentElement.style.zoom = '{ZOOM}'")
         pg.wait_for_function("() => !document.querySelector('#checkerStatus').textContent.startsWith('Checking')")
         model_line = pg.inner_text("#checkerStatus")
-        if "model" not in model_line:
+        if not pg.evaluate("() => fetch('/api/health').then(r => r.json()).then(h => h.ai_enabled)"):
             raise RuntimeError("AI checker is not configured: " + model_line)
 
         # 0:00 intro

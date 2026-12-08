@@ -1,0 +1,136 @@
+{
+  "run_at": "2026-12-08T13:09:39-05:00",
+  "revision": "28a1366",
+  "content_checker": "local only (no AI model configured)",
+  "runs": [
+    {
+      "case": "Empty instructions",
+      "expected": "400 with an error, no results",
+      "http_status": 400,
+      "response": {
+        "error": "Both instructions and a student draft are required."
+      },
+      "match": true
+    },
+    {
+      "case": "Empty draft",
+      "expected": "400 with an error, no results",
+      "http_status": 400,
+      "response": {
+        "error": "Both instructions and a student draft are required."
+      },
+      "match": true
+    },
+    {
+      "case": "No check selected",
+      "expected": "400 'Select at least one check'",
+      "http_status": 400,
+      "response": {
+        "error": "Select at least one check."
+      },
+      "match": true
+    },
+    {
+      "case": "Disabled checks only (citations, tone)",
+      "expected": "400, disabled checks are ignored",
+      "http_status": 400,
+      "response": {
+        "error": "Select at least one check."
+      },
+      "match": true
+    },
+    {
+      "case": "Scanned PDF with no text",
+      "expected": "400 'no extractable text', nothing invented",
+      "http_status": 400,
+      "response": {
+        "error": "No readable text found. Scanned/image-only files require OCR; paste their text instead."
+      },
+      "match": true
+    },
+    {
+      "case": "Unsupported file type",
+      "expected": "400 with an error",
+      "http_status": 400,
+      "response": {
+        "error": "Supported file types: TXT, PDF, DOCX."
+      },
+      "match": true
+    },
+    {
+      "case": "Text file upload",
+      "expected": "200 with the file's text",
+      "http_status": 200,
+      "response": {
+        "text": "Lee and Ortiz (2023) looked at how feedback affects revision in a writing course. Eighty first-year undergraduates were split into two groups for six weeks. One group got comments from an instructor each week, while the other group got an automated checklist after every draft. The researchers then compared final essay scores and how many substantive revisions students made in each group.\r\n\r\nThe instructor-comment group had higher final scores and made more substantive revisions than the checklist group. The authors say that personalized comments were associated with stronger revision behavior among the students in this sample. All of the participants were taking the same course at the same university during one semester, and the instructors who gave the comments also graded the final essays.\r\n\r\nOverall, students who got weekly comments from an instructor did better on their final essays and revised more than the students who only got a checklist after each of their drafts."
+      },
+      "match": true
+    },
+    {
+      "case": "Word count only, no limit in instructions",
+      "expected": "Word count Not evaluated",
+      "http_status": 200,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Word count",
+            "status": "Not evaluated",
+            "explanation": "Draft: 155 words. No word limit was found in the instructions, so length was not judged.",
+            "evidence": "",
+            "next_action": "If your assignment has a word limit, add it to the instructions text.",
+            "source": "Python word count"
+          }
+        ],
+        "notes": [],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Present": 0,
+          "Missing": 0,
+          "Needs review": 0,
+          "Not evaluated": 1
+        },
+        "run_id": "5233bee9-1e73-42af-b56c-1990cd2840da"
+      },
+      "match": true
+    },
+    {
+      "case": "Word count only on the real assignment",
+      "expected": "Word count Present (155 words, 150-250)",
+      "http_status": 200,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: 150–250 words.",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          }
+        ],
+        "notes": [],
+        "instruction_issues": [],
+        "ai_enabled": false,
+        "summary": "",
+        "model": "",
+        "seconds": null,
+        "counts": {
+          "Present": 1,
+          "Missing": 0,
+          "Needs review": 0,
+          "Not evaluated": 0
+        },
+        "run_id": "0f765ef9-c7d3-47f0-bf86-0bd205368990"
+      },
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "run_at": "2026-12-08T13:01:51-05:00",
+ "revision": "28a1366",
+ "endpoint": "http://127.0.0.1:8000/api/check",
+ "runs": [
+  {
+   "case": "draft_1_complete.txt",
+   "quality_label": "Complete",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  },
+  {
+   "case": "draft_2_okay.txt",
+   "quality_label": "Okay: missing an explicit limitation",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  },
+  {
+   "case": "draft_3_failing.txt",
+   "quality_label": "Weak: missing several required elements",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  },
+  {
+   "case": "draft_2_okay.txt + added limitation sentence",
+   "quality_label": "Okay draft after revision",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  }
+ ]
+}
