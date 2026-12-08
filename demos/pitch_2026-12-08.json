@@ -1,0 +1,37 @@
+{
+ "model": "llama3.3:70b",
+ "model_wait_cut_s": 44,
+ "kept_raw_spans": [
+  [
+   0,
+   0.025972599993110634,
+   5.033053999999538
+  ],
+  [
+   1,
+   5.141189799993299,
+   9.666167399991537
+  ],
+  [
+   1,
+   53.24165840000205,
+   62.33108920000086
+  ],
+  [
+   2,
+   62.41821489999711,
+   71.21593249999569
+  ],
+  [
+   3,
+   71.23407049999514,
+   76.23931530000118
+  ]
+ ],
+ "voice_over": [
+  "Before you submit, does your draft actually do everything the assignment asks?",
+  "The Purdue OWL Academic Assistant checks each requirement: present, missing, or needs review, with a quote from your draft and one next step.",
+  "If the instructions contradict themselves, it shows both passages and tells you to ask your instructor, instead of guessing.",
+  "Exact word counts, findings quoted from your draft. A readiness check, not a grade."
+ ]
+}
