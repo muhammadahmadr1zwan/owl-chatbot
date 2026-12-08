@@ -50,13 +50,13 @@ TITLE = CARD.format(body="""
 CLOSING = CARD.format(body="""
 <div style="font-size:76px;font-weight:700">Purdue OWL Academic Assistant</div>
 <div style="font-size:36px;color:#cfb991;margin:26px 0 40px">Check your draft against the assignment before you submit.</div>
-<div style="font-size:30px;line-height:1.6">Exact word counts &nbsp;·&nbsp; Findings quoted from your draft &nbsp;·&nbsp; Conflicts sent to your instructor<br>
+<div style="font-size:30px;line-height:1.6">Exact word counts &nbsp;·&nbsp; Findings quoted from your draft &nbsp;·&nbsp; Conflicting limits flagged<br>
 A readiness check, not a grade.</div>
 <div style="font-size:28px;color:#bbb;margin-top:50px">Muhammad Ahmad Rizwan &nbsp;·&nbsp; Yassir Khalaf &nbsp;·&nbsp; Taemoor Hasan<br>
 Faculty advisor: Dr. Suleyman Uslu<br>github.com/muhammadahmadr1zwan/owl-chatbot</div>""")
 
 BADGE_JS = """(t) => { let b = document.getElementById('demo-badge'); if (!b) { b = document.createElement('div'); b.id = 'demo-badge';
-  b.style.cssText = 'position:fixed;top:14px;right:18px;z-index:999999;pointer-events:none;background:rgba(142,111,62,.95);' +
+  b.style.cssText = 'position:fixed;bottom:84px;left:18px;z-index:999999;pointer-events:none;background:rgba(142,111,62,.95);' +
   'color:#fff;border-radius:8px;padding:8px 14px;font:600 16px Segoe UI,Arial,sans-serif'; document.body.appendChild(b); }
   b.textContent = t; }"""
 
@@ -175,6 +175,7 @@ def record(tmp):
 
         pg.click("#resetButton")
         pg.uncheck("#checkContent")
+        pg.evaluate(BADGE_JS, "Word Count only · computed in Python, no model call · synthetic assignment and draft")
         r.begin(2)
         r.cap("")
         r.show("#instructionsUpload", "start", 0.3)

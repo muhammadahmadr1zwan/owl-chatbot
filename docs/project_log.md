@@ -29,7 +29,7 @@ A running record of what was built, why, and what was tested. Newest first. Resu
 - Passing local tests does not prove the live Purdue GenAI connection works; live runs are reported separately.
 - Access to Purdue GenAI after graduation is unresolved and is not a prerequisite for submission.
 
-**Not done.** Nothing has been pushed to GitHub from this branch. No live revised video was recorded on this date (see `docs/final_handoff.md`).
+**Published and submitted.** The branch was pushed and GitHub `main` fast-forwarded to it on December 8. The 30-second pitch (`demos/pitch_2026-12-08.mp4`, outside git; recorder `experiments/record_pitch.py`) uses a live Purdue GenAI check for the ordinary case, with the model wait cut and labeled, and a Word Count only check (no model call) for the conflict case. Purdue GenAI was slow again after 14:00: a one-word test request took 166 s, longer than the app's 75 s limit, so the first recording attempts timed out. The team meeting was cancelled; Muhammad submits by email.
 
 ## 2026-11-17: Conflicting word limits; handoff for the November 18 meeting
 

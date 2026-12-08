@@ -94,16 +94,18 @@ py server.py            # then open http://127.0.0.1:8000/
 
 ## Videos
 
-No new video was recorded on December 8. Existing videos are outside git:
+**December 8 pitch (submitted):** `demos/pitch_2026-12-08.mp4` (30 s, 1080p, also copied to Muhammad's Downloads folder), recorded by `py experiments\record_pitch.py` with the server running. It follows the script below. The ordinary check is a live Purdue GenAI run (`llama3.3:70b`); the model wait is cut and the caption gives its length. The conflict part is Word Count only, which calls no model, and its badge says so. The voice-over is Windows text-to-speech. `demos/pitch_2026-12-08.json` records the model, the wait and the kept spans.
+
+Older videos are outside git:
 - `C:\Users\Ahmad\owl-chatbot\demos\assignment_readiness_demo.mp4`: October 27 live demo (2:34), also linked in the README. It shows the October 27 version (no conflict check).
 - `C:\Users\Ahmad\owl-chatbot\demos\assignment_readiness_instruction_conflicts.mp4`: provenance not confirmed (possibly the November 3 attempt). Do not cite it until someone watches it and checks the date.
 - The November 17 local-only conflict video named in `demos/README.md` was not found on this laptop.
 
 Recording guide: `demos/RECORDING_GUIDE.md`. Save new videos under `demos/` with a new dated name (for example `demos/pitch_2026-12-1X.mp4`); never overwrite an existing file; videos stay out of git.
 
-### Optional 30-second pitch: script
+### 30-second pitch: script
 
-Record with Windows Game Bar (Win+Alt+R) or OBS. Use a live result only if `/api/health` shows `ai_enabled: true` and the check returns within the take; otherwise label the clip "local mode, no AI model" on screen.
+`experiments/record_pitch.py` records it automatically and refuses to run without a live model. To record by hand instead, use Windows Game Bar (Win+Alt+R) or OBS, and label the clip "local mode, no AI model" on screen if `/api/health` does not show `ai_enabled: true`.
 
 | Time | On screen | Voice-over |
 |---|---|---|
