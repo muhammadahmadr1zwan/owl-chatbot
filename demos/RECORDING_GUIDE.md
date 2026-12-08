@@ -6,12 +6,13 @@ The demo must show a real Purdue GenAI run. If the service is not answering, the
 ## 1. Start the app
 
 ```powershell
-cd C:\Users\Ahmad\owl-chatbot\readiness_app
-python -m pip install -r requirements.txt   # first time only
-python server.py
+cd <your clone of the repository>\readiness_app
+py -m pip install -r requirements.txt   # first time only
+py server.py
 ```
 
-The terminal should print `AI checker: https://genai.rcac.purdue.edu/api · model llama3.3:70b`.
+The terminal should print `AI checker: https://genai.rcac.purdue.edu/api - model llama3.3:70b`.
+If it prints `AI checker: not available`, the line above it says why (see "Startup messages" in the repository README).
 Open http://127.0.0.1:8000/ and confirm the green line above **Check Assignment** names the model.
 Never show the terminal or `.env` on screen.
 

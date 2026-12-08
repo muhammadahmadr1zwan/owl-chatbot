@@ -1,0 +1,314 @@
+{
+  "run_at": "2026-12-08T13:43:08-05:00",
+  "revision": "a89ac0f + uncommitted changes in readiness_app/",
+  "content_checker": "Purdue GenAI, model llama3.3:70b",
+  "runs": [
+    {
+      "case": "ordinary_okay_draft",
+      "instructions_file": "assignment_instructions.txt",
+      "about": "Unchanged readiness flow: the original synthetic assignment.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "wall_seconds": 150.2,
+      "response": {
+        "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+      }
+    },
+    {
+      "case": "real_conflict",
+      "instructions_file": "instruction_conflicts/assignment_instructions_conflicting_limits.txt",
+      "about": "Demo case. 150-250 words and 'the same summary must be at least 300 words' cannot both be met.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n\nLength note: the same summary must be at least 300 words.\n",
+      "wall_seconds": 92.6,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Needs review",
+            "explanation": "Draft: 155 words. The instructions state word limits that cannot both be met, so length was not judged.",
+            "evidence": "",
+            "next_action": "Ask your instructor which word limit applies.",
+            "source": "Python word count"
+          },
+          {
+            "id": "R1",
+            "check": "checkContent",
+            "requirement": "Identify authors",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "Lee and Ortiz (2023)",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+          },
+          {
+            "id": "R2",
+            "check": "checkContent",
+            "requirement": "Describe study method",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "Eighty first-year undergraduates were split into two groups for six weeks.",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+          },
+          {
+            "id": "R3",
+            "check": "checkContent",
+            "requirement": "Report main findings",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "The instructor-comment group had higher final scores and made more substantive revisions than the checklist group.",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "3. Report the study's main findings."
+          },
+          {
+            "id": "R4",
+            "check": "checkContent",
+            "requirement": "State limitation",
+            "status": "Missing",
+            "explanation": "The draft does not explicitly state a limitation of the study.",
+            "evidence": "",
+            "next_action": "Add a sentence stating a limitation, such as the sample size or population.",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "4. State at least one limitation of the study."
+          },
+          {
+            "id": "R5",
+            "check": "checkContent",
+            "requirement": "Explain findings importance",
+            "status": "Missing",
+            "explanation": "The draft does not explain why the findings are important for writing courses.",
+            "evidence": "",
+            "next_action": "Add a sentence explaining the significance of the findings for writing courses.",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+          }
+        ],
+        "notes": [],
+        "instruction_issues": [
+          {
+            "kind": "conflict",
+            "title": "Conflicting word limits",
+            "passages": [
+              "Your summary must be between 150 and 250 words.",
+              "Length note: the same summary must be at least 300 words."
+            ],
+            "explanation": "These limits apply to the same submission but cannot both be met: 150–250 words versus at least 300 words.",
+            "next_action": "Ask your instructor which word limit applies before revising for length."
+          }
+        ],
+        "ai_enabled": true,
+        "summary": "The draft is mostly ready but lacks a clear statement of the study's limitation and an explanation of why the findings matter for writing courses. The student should add these elements to complete the summary.",
+        "model": "llama3.3:70b",
+        "seconds": 92.6,
+        "counts": {
+          "Present": 3,
+          "Needs review": 1,
+          "Not evaluated": 0,
+          "Missing": 2
+        },
+        "run_id": "efd6f272-f5bb-4651-9cb7-a66c59317622"
+      },
+      "actual_word_count": "Needs review",
+      "actual_issues": [
+        "conflict"
+      ],
+      "match": true
+    },
+    {
+      "case": "real_conflict_brief_example",
+      "instructions": "Write 500–600 words.\nThe same submission must be at least 800 words.\nState at least one limitation of the study.\n",
+      "about": "The example from the meeting brief, verbatim.",
+      "expected_word_count": "Needs review",
+      "expected_issue": "conflict",
+      "wall_seconds": 4.8,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Needs review",
+            "explanation": "Draft: 155 words. The instructions state word limits that cannot both be met, so length was not judged.",
+            "evidence": "",
+            "next_action": "Ask your instructor which word limit applies.",
+            "source": "Python word count"
+          },
+          {
+            "id": "R1",
+            "check": "checkContent",
+            "requirement": "State a study limitation",
+            "status": "Missing",
+            "explanation": "The draft does not mention any limitations of the study.",
+            "evidence": "",
+            "next_action": "Add a sentence or paragraph discussing a limitation of the study, such as sample size or population.",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "State at least one limitation of the study."
+          }
+        ],
+        "notes": [],
+        "instruction_issues": [
+          {
+            "kind": "conflict",
+            "title": "Conflicting word limits",
+            "passages": [
+              "Write 500–600 words.",
+              "The same submission must be at least 800 words."
+            ],
+            "explanation": "These limits apply to the same submission but cannot both be met: 500–600 words versus at least 800 words.",
+            "next_action": "Ask your instructor which word limit applies before revising for length."
+          }
+        ],
+        "ai_enabled": true,
+        "summary": "The draft is mostly ready but needs to address the study's limitations. The most important fix is to explicitly state at least one limitation of the study.",
+        "model": "llama3.3:70b",
+        "seconds": 4.7,
+        "counts": {
+          "Present": 0,
+          "Needs review": 1,
+          "Not evaluated": 0,
+          "Missing": 1
+        },
+        "run_id": "95e5a396-c9f2-4641-b6c5-d602212c0fb6"
+      },
+      "actual_word_count": "Needs review",
+      "actual_issues": [
+        "conflict"
+      ],
+      "match": true
+    },
+    {
+      "case": "compatible_min_and_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be at least 150 words. It must be no more than 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A minimum and a maximum in separate sentences form one range, not a conflict.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "wall_seconds": 150.1,
+      "response": {
+        "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+      }
+    },
+    {
+      "case": "abstract_vs_main_text",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. The abstract must be at most 50 words. The main text must be between 150 and 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "Limits for different parts of the document. Not a conflict; Python cannot count sections separately, so length is not judged.",
+      "expected_word_count": "Not evaluated",
+      "expected_issue": null,
+      "wall_seconds": 150.1,
+      "response": {
+        "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+      }
+    },
+    {
+      "case": "recommendation_vs_mandatory_max",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. We recommend at most 120 words. Your summary must not exceed 250 words.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "A recommendation is not enforced and does not conflict with the mandatory maximum.",
+      "expected_word_count": "Present",
+      "expected_issue": null,
+      "wall_seconds": 51.6,
+      "response": {
+        "results": [
+          {
+            "id": "word-count",
+            "check": "checkWordCount",
+            "requirement": "Meet the word limit",
+            "status": "Present",
+            "explanation": "Draft: 155 words. Required: at most 250 words. Not judged: at most 120 words (recommended).",
+            "evidence": "",
+            "next_action": "",
+            "source": "Python word count"
+          },
+          {
+            "id": "R1",
+            "check": "checkContent",
+            "requirement": "Authors and year",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "Lee and Ortiz (2023)",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+          },
+          {
+            "id": "R2",
+            "check": "checkContent",
+            "requirement": "Study method",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "Eighty first-year undergraduates were split into two groups for six weeks.",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+          },
+          {
+            "id": "R3",
+            "check": "checkContent",
+            "requirement": "Main findings",
+            "status": "Present",
+            "explanation": "",
+            "evidence": "The instructor-comment group had higher final scores and made more substantive revisions than the checklist group.",
+            "next_action": "",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "3. Report the study's main findings."
+          },
+          {
+            "id": "R4",
+            "check": "checkContent",
+            "requirement": "Limitation statement",
+            "status": "Missing",
+            "explanation": "The draft does not explicitly state a limitation of the study.",
+            "evidence": "",
+            "next_action": "Add a sentence stating a limitation, such as the sample size or population.",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "4. State at least one limitation of the study."
+          },
+          {
+            "id": "R5",
+            "check": "checkContent",
+            "requirement": "Findings importance",
+            "status": "Missing",
+            "explanation": "The draft does not explain why the findings matter for writing courses.",
+            "evidence": "",
+            "next_action": "Add a sentence explaining the significance of the findings for writing courses.",
+            "source": "Purdue GenAI (quotes verified)",
+            "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+          }
+        ],
+        "notes": [],
+        "instruction_issues": [],
+        "ai_enabled": true,
+        "summary": "The draft is mostly ready but lacks a clear statement of the study's limitation and an explanation of why the findings matter for writing courses. The student should add these elements to complete the summary.",
+        "model": "llama3.3:70b",
+        "seconds": 51.6,
+        "counts": {
+          "Present": 4,
+          "Needs review": 0,
+          "Not evaluated": 0,
+          "Missing": 2
+        },
+        "run_id": "1bc10b20-8b42-4286-8b85-a0cff4262240"
+      },
+      "actual_word_count": "Present",
+      "actual_issues": [],
+      "match": true
+    },
+    {
+      "case": "explicit_replacement",
+      "instructions": "Assignment: Research Article Summary (SYNTHETIC DEMO ASSIGNMENT)\n\nRead the assigned article (Lee & Ortiz, 2023) and write a summary for a classmate who has not read it. Your summary must be between 100 and 120 words.\nCorrection: the summary must be between 150 and 250 words instead.\n\nYour summary must:\n1. Identify the article's authors and publication year in the first sentence.\n2. Describe the study's method, including who participated and what the researchers compared.\n3. Report the study's main findings.\n4. State at least one limitation of the study.\n5. End with one sentence explaining why the findings matter for writing courses.\n",
+      "about": "The later limit explicitly replaces the earlier one, so it is used and no conflict is reported.",
+      "expected_word_count": "Present",
+      "expected_issue": "replaced",
+      "wall_seconds": 150.2,
+      "response": {
+        "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+      }
+    }
+  ]
+}

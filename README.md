@@ -36,26 +36,60 @@ Python 3.10+. Put your Purdue GenAI key in a `.env` file at the repository root 
 GENAI_API_KEY=your-key-here
 ```
 
-```bash
-cd readiness_app
-pip install -r requirements.txt
-python server.py
-```
-
-Open http://127.0.0.1:8000/
-
-On Windows PowerShell, from the repository root:
+Windows PowerShell, from the repository root:
 
 ```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 py -m pip install -r readiness_app\requirements.txt
 notepad .env        # add GENAI_API_KEY=your-key-here, save, close
 cd readiness_app
 py server.py
 ```
 
+macOS / Linux, from the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r readiness_app/requirements.txt
+printf 'GENAI_API_KEY=your-key-here\n' > .env
+cd readiness_app
+python3 server.py
+```
+
+Open http://127.0.0.1:8000/. Stop the server with Ctrl+C.
+
+The server must be started from `readiness_app` (or as `py readiness_app\server.py`); `py server.py` from the repository root fails with "can't open file". If PowerShell blocks `Activate.ps1`, skip the venv lines and install with `py -m pip install --user -r readiness_app\requirements.txt`.
+
 Without a key, the app still runs: word count and instruction issues are real, content items are marked Needs review, and the page says no AI model was called.
 
-Offline tests (no API calls): `python -m unittest tests.test_readiness_app -v` from the repository root. `tests/test_readiness.py` covers the legacy prototype and needs `legacy/owl-chatbot/requirements.txt`.
+### Startup messages
+
+The terminal and the status line on the page say why the AI checker is not available:
+
+| Message | What to do |
+|---|---|
+| No GENAI_API_KEY found in the .env file in the repository root. | Create `.env` next to `README.md` with `GENAI_API_KEY=...`. UTF-8, UTF-8 with BOM, and UTF-16 (Notepad / `echo >` in PowerShell) are all read. |
+| Purdue GenAI rejected the API key (HTTP 401). | The key is wrong or revoked. Create a new one at genai.rcac.purdue.edu. |
+| Could not reach Purdue GenAI (...). | No network or VPN problem. Fix the connection, then restart the server. |
+| None of the preferred models is available to this key. | Set `OWL_AI_MODEL` to an id listed at `https://genai.rcac.purdue.edu/api/models`. |
+| Port 8000 is already in use or blocked. | Close the other server window, or `$env:PORT="8001"; py server.py` (macOS/Linux: `PORT=8001 python3 server.py`). |
+| Processing error: Model request failed after 2 attempts (TimeoutError). | Purdue GenAI accepted the connection but did not answer in time. Wait and check again. No results are invented. |
+
+### Tests and evaluations
+
+From the repository root:
+
+```powershell
+py -m unittest discover -s tests -v                      # offline, no API calls (52 tests)
+py experiments\run_edge_cases.py --name edge_cases_DATE  # needs the server running
+py experiments\run_instruction_conflict_cases.py --name instruction_conflict_cases_DATE
+py experiments\run_web_app_cases.py --name web_app_cases_DATE   # live model only if the server has a key
+py experiments\run_browser_check.py --name browser_check_DATE   # needs: py -m pip install playwright; py -m playwright install chromium
+```
+
+`tests/test_readiness.py` covers the legacy Streamlit prototype's checker modules; `tests/test_readiness_app.py` covers the current app. The offline tests check the code; they do not show that the live Purdue GenAI connection works.
 
 To use a different model, set `OWL_AI_MODEL` to an id from `https://genai.rcac.purdue.edu/api/models` and restart. If it is unset, the server uses the first available model in `PREFERRED_MODELS` in `readiness_app/server.py` (currently `llama3.3:70b`). The page shows which model is connected.
 
@@ -76,6 +110,9 @@ To use a different model, set `OWL_AI_MODEL` to an id from `https://genai.rcac.p
 | `fixtures/readiness/` | Synthetic assignment, three drafts, and the expected findings written before the live runs |
 | `experiments/output/web_app_cases.md` | What the model actually returned on October 27 |
 | `experiments/output/instruction_conflict_cases.md` | Conflicting-limit cases run through the app on November 17 (local only, no model) |
+| `experiments/output/*_2026-12-08_*` | December 8 runs: live model runs, local conflict, edge-case and browser checks. File names say live, local, or timeout |
+| `docs/report/` | Final report (DOCX, PDF) and the script that builds it |
+| `docs/final_handoff.md` | Submission status, commands, and remaining tasks |
 | `docs/project_log.md` | Running record of what was built, why, and what was tested |
 | `docs/meetings/` | Meeting scripts and handoffs |
 | `legacy/owl-chatbot/` | Original OWL chatbot, and the earlier Streamlit readiness prototype |
@@ -86,4 +123,5 @@ To use a different model, set `OWL_AI_MODEL` to an id from `https://genai.rcac.p
 - Scanned PDFs are rejected. There is no OCR.
 - Organization, citations, academic tone, and the second-reviewer mode are disabled.
 - Model judgments still need a human look. On the weak example draft, the model marked "feedback helps students" as Present for the findings requirement.
-- Purdue GenAI was intermittently slow during testing. Requests are limited to 75 seconds and retried once.
+- Purdue GenAI was intermittently slow during testing. Requests are limited to 75 seconds and retried once. On December 8, 2026, `/models` answered in under a second while chat requests timed out for about 20 minutes.
+- Model judgments vary between runs on the same draft. The evaluation set is five small synthetic drafts, not real student work.

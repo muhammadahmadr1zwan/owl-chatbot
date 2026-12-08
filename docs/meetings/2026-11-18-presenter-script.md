@@ -37,7 +37,7 @@ Use **only your own** Purdue GenAI key. Never ask for, paste, or screen-share Mu
    cd readiness_app
    py server.py
    ```
-   The terminal should print `Assignment Readiness: http://127.0.0.1:8000` and `AI checker: https://genai.rcac.purdue.edu/api · model llama3.3:70b`. If it says `AI checker: not configured`, the key wasn't read; recheck `.env` in the repository root. Keep this window open, and minimize it before sharing your screen.
+   The terminal should print `Assignment Readiness: http://127.0.0.1:8000` and `AI checker: https://genai.rcac.purdue.edu/api - model llama3.3:70b` (before December 8 it printed `·` instead of `-`). If it says `AI checker: not available`, the line above it gives the reason (no key found, key rejected, service unreachable); see "Startup messages" in the repository README. Keep this window open, and minimize it before sharing your screen.
 4. Open http://127.0.0.1:8000/ in Chrome or Edge. Just above the gold **Check Assignment** button, the line should read `AI checker: Purdue GenAI · model llama3.3:70b`. Zoom to 125% (Ctrl and +).
 5. Do one full practice run of Segments 2 and 3. Note how long the model took. The page shows it in the grey line under the summary ("Live result from Purdue GenAI · model … · N s").
 6. Open the backup tabs and leave them open:
@@ -51,7 +51,7 @@ Use **only your own** Purdue GenAI key. Never ask for, paste, or screen-share Mu
      - `experiments/output/instruction_conflict_cases.md`
      - `docs/images/05-instruction-issues-local.png`
      - this script
-7. Quick offline check (no API calls), from the repository root: `py -m unittest tests.test_readiness_app`. Expected result: `Ran 20 tests` … `OK`.
+7. Quick offline check (no API calls), from the repository root: `py -m unittest tests.test_readiness_app`. Expected result: `Ran 20 tests` … `OK` (as of November 18; 28 tests and `OK` from December 8 on).
 
 Fixture files used below, all under `fixtures\readiness\` in your checkout:
 - `assignment_instructions.txt`: the ordinary synthetic assignment

@@ -3,6 +3,34 @@
 A running record of what was built, why, and what was tested. Newest first. Result labels used here:
 **new live** (run against Purdue GenAI on that date), **new local** (run on that date without a model), **historical** (an earlier run, saved in the repository), **unverified** (claimed or planned, no evidence here).
 
+## 2026-12-08: Startup fixes, final evaluation runs, final report, handoff
+
+**Why.** Final submission is due Sunday, December 13, 2026: source code on GitHub shared with Dr. Uslu, a 3–5 page report (Abstract; Introduction; Methodology; Results; Conclusions, limitations, and future work), and an optional ~30-second pitch video. A teammate hit a startup error at the November 18 meeting; the exact message was not captured (no recording or transcript found), so every reproducible startup failure was tested in a fresh clone instead.
+
+**Starting point.** Branch `handoff/nov18-meeting` at `c419c7b` (on GitHub) was the most complete version. The November 3 uncommitted conflict-check work in a separate local folder (`owl-chatbot`, on `main` at `b4672f8`) was superseded by the November 17 branch and left untouched. Work continues on the local branch `final-submission-2026-12`.
+
+**What changed.**
+- `readiness_app/server.py`: `.env` saved as UTF-16 (Notepad, `echo >` in PowerShell) crashed startup, and UTF-8 with BOM silently dropped the key; both are now read. A rejected key (HTTP 401/403), an unreachable service, a missing key, and no usable model each print a specific message, also shown on the page (`/api/health` field `ai_problem`). A busy port exits with a clear message instead of a `WinError 10013` traceback. The startup line uses `-` instead of `·`, which was garbled in some Windows consoles. In local-only mode, title and lead-in lines ("Assignment: …", "Your summary must:") are no longer listed as requirements.
+- `readiness_app/OwlUI.js`: the status line says why the AI checker is not available.
+- `experiments/`: runners take `--name` so new runs never overwrite saved ones, and record time zone and code revision. New `run_edge_cases.py` (9 input and failure cases over HTTP) and `run_browser_check.py` (9-step Playwright workflow, including a simulated model failure). The recorders detect a live model from `/api/health` instead of the status text.
+- `README.md`: Windows PowerShell and macOS/Linux setup, startup-message table, test and evaluation commands. Recording guide and presenter script updated for the new startup line.
+- `docs/report/`: final report (`Purdue_OWL_Academic_Assistant_Final_Report.docx` / `.pdf`, 4 pages) and `build_report.py`. `docs/final_handoff.md`: status, commands, owners.
+
+**Tests and runs** (all saved in `experiments/output/`, code revision recorded in each file).
+- New local: `py -m unittest discover -s tests` 52 of 52 OK (28 in `test_readiness_app`, including 7 new startup tests).
+- New local: conflict cases 7/7 (`instruction_conflict_cases_2026-12-08_local.md`), edge cases 9/9 (`edge_cases_2026-12-08_local.md`), browser workflow 9/9 (`browser_check_2026-12-08_local.md`, screenshots in the folder of the same name). These show the code behaves as specified; they do not show the live AI connection works.
+- New live, failed: about 12:50–13:08 ET, `/models` answered in 0.3 s but chat requests timed out after 180 s (`llama3.3:70b`, `llama3.1:latest`). All four drafts timed out: `web_app_cases_2026-12-08_live_timeout.md`.
+- New live, partial (`llama3.3:70b`, revision `a89ac0f`): run 1 at 13:26, `web_app_cases_2026-12-08_live_partial.md`: complete and okay drafts timed out, weak 4/6, revision 6/6. Run 2 at 13:30, `web_app_cases_2026-12-08_live_run2.md`: complete 5/6, okay 6/6, weak 4/6, revision timed out. Every returned status equals the October 27 status. The new weak-draft miss is the scorer: the model called the requirement "Explain findings' relevance", which no matcher keyword covers; its status (Needs review) is acceptable. The matcher was not changed.
+- New live, partial: conflict cases at 13:43, `instruction_conflict_cases_2026-12-08_live_partial.md`: 3 cases answered and matched, 4 timed out. A model timeout returns no results at all, including the word count.
+- Fresh clone + clean venv + documented install + launch: see `docs/final_handoff.md` for the final-revision check.
+
+**Corrections to earlier notes.**
+- The conflicting-limits case is an intentional test. Showing both passages and "Ask your instructor" is the expected behavior, not a bug.
+- Passing local tests does not prove the live Purdue GenAI connection works; live runs are reported separately.
+- Access to Purdue GenAI after graduation is unresolved and is not a prerequisite for submission.
+
+**Not done.** Nothing has been pushed to GitHub from this branch. No live revised video was recorded on this date (see `docs/final_handoff.md`).
+
 ## 2026-11-17: Conflicting word limits; handoff for the November 18 meeting
 
 **Why.** On November 3 Dr. Uslu asked for a revised demo that starts with an ordinary student task and then shows a tricky, useful case, and suggested flagging contradictory assignment requirements. He also asked for this running record.

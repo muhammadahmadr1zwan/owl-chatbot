@@ -9,6 +9,8 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
+Run these from this `readiness_app` folder (on Windows use `py` instead of `python`). The repository README has full Windows PowerShell and macOS/Linux setup and a table of startup messages.
+
 Open **http://127.0.0.1:8000/** in your browser. Do not open `index.html` by double-clicking it: the web page needs the local Python server.
 
 ### Working without an AI key

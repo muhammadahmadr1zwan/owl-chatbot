@@ -1,0 +1,433 @@
+{
+ "run_at": "2026-12-08T13:30:24-05:00",
+ "revision": "a89ac0f + uncommitted changes in readiness_app/",
+ "endpoint": "http://127.0.0.1:8000/api/check",
+ "runs": [
+  {
+   "case": "draft_1_complete.txt",
+   "quality_label": "Complete",
+   "wall_seconds": 23.8,
+   "response": {
+    "results": [
+     {
+      "id": "word-count",
+      "check": "checkWordCount",
+      "requirement": "Meet the word limit",
+      "status": "Present",
+      "explanation": "Draft: 205 words. Required: 150–250 words.",
+      "evidence": "",
+      "next_action": "",
+      "source": "Python word count"
+     },
+     {
+      "id": "R1",
+      "check": "checkContent",
+      "requirement": "Identify authors",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Lee and Ortiz (2023)",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+     },
+     {
+      "id": "R2",
+      "check": "checkContent",
+      "requirement": "Describe study method",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "They randomly assigned 80 first-year undergraduates in a six-week writing course to one of two conditions.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+     },
+     {
+      "id": "R3",
+      "check": "checkContent",
+      "requirement": "Report main findings",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Students who received instructor comments earned higher final essay scores than students who received only the checklist, and they also made more substantive revisions.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "3. Report the study's main findings."
+     },
+     {
+      "id": "R4",
+      "check": "checkContent",
+      "requirement": "State limitation",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "One limitation is that the study took place in a single course at one university, so the results may not apply to other schools or to longer courses.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "4. State at least one limitation of the study."
+     },
+     {
+      "id": "R5",
+      "check": "checkContent",
+      "requirement": "Explain why findings matter",
+      "status": "Needs review",
+      "explanation": "The explanation is somewhat vague.",
+      "evidence": "These findings matter for writing courses because they suggest that time spent on personal comments may lead students to revise more deeply than automated checklists do.",
+      "next_action": "Revise the final sentence to explicitly state the implications for writing courses.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+     }
+    ],
+    "notes": [],
+    "instruction_issues": [],
+    "ai_enabled": true,
+    "summary": "The draft is mostly ready but needs a clearer explanation of why the findings matter for writing courses. The student should revise the final sentence to explicitly state the implications for writing courses.",
+    "model": "llama3.3:70b",
+    "seconds": 23.8,
+    "counts": {
+     "Present": 5,
+     "Needs review": 1,
+     "Not evaluated": 0,
+     "Missing": 0
+    },
+    "run_id": "7e77c131-da3f-4519-a844-10a4f8575064"
+   },
+   "comparison": [
+    {
+     "key": "authors_year",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "method",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "findings",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "limitation",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "implications",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Needs review",
+     "match": false
+    },
+    {
+     "key": "word_count",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    }
+   ]
+  },
+  {
+   "case": "draft_2_okay.txt",
+   "quality_label": "Okay: missing an explicit limitation",
+   "wall_seconds": 26.4,
+   "response": {
+    "results": [
+     {
+      "id": "word-count",
+      "check": "checkWordCount",
+      "requirement": "Meet the word limit",
+      "status": "Present",
+      "explanation": "Draft: 155 words. Required: 150–250 words.",
+      "evidence": "",
+      "next_action": "",
+      "source": "Python word count"
+     },
+     {
+      "id": "R1",
+      "check": "checkContent",
+      "requirement": "Authors and year",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Lee and Ortiz (2023)",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+     },
+     {
+      "id": "R2",
+      "check": "checkContent",
+      "requirement": "Study method",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "Eighty first-year undergraduates were split into two groups for six weeks.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+     },
+     {
+      "id": "R3",
+      "check": "checkContent",
+      "requirement": "Main findings",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "The instructor-comment group had higher final scores and made more substantive revisions than the checklist group.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "3. Report the study's main findings."
+     },
+     {
+      "id": "R4",
+      "check": "checkContent",
+      "requirement": "Limitation statement",
+      "status": "Missing",
+      "explanation": "The draft does not explicitly state a limitation of the study.",
+      "evidence": "",
+      "next_action": "Add a sentence stating a limitation, such as the sample size or population.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "4. State at least one limitation of the study."
+     },
+     {
+      "id": "R5",
+      "check": "checkContent",
+      "requirement": "Findings importance",
+      "status": "Missing",
+      "explanation": "The draft does not explain why the findings matter for writing courses.",
+      "evidence": "",
+      "next_action": "Add a sentence explaining the significance of the findings for writing courses.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+     }
+    ],
+    "notes": [],
+    "instruction_issues": [],
+    "ai_enabled": true,
+    "summary": "The draft is mostly ready but lacks a clear statement of the study's limitation and an explanation of why the findings matter for writing courses. The student should add these elements to complete the summary.",
+    "model": "llama3.3:70b",
+    "seconds": 26.4,
+    "counts": {
+     "Present": 4,
+     "Needs review": 0,
+     "Not evaluated": 0,
+     "Missing": 2
+    },
+    "run_id": "e86ed388-d114-4f38-b686-8dab0fa6bbf3"
+   },
+   "comparison": [
+    {
+     "key": "authors_year",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "method",
+     "expected": [
+      "Present",
+      "Needs review"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "findings",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    },
+    {
+     "key": "limitation",
+     "expected": [
+      "Missing",
+      "Needs review"
+     ],
+     "actual": "Missing",
+     "match": true
+    },
+    {
+     "key": "implications",
+     "expected": [
+      "Missing",
+      "Needs review"
+     ],
+     "actual": "Missing",
+     "match": true
+    },
+    {
+     "key": "word_count",
+     "expected": [
+      "Present"
+     ],
+     "actual": "Present",
+     "match": true
+    }
+   ]
+  },
+  {
+   "case": "draft_3_failing.txt",
+   "quality_label": "Weak: missing several required elements",
+   "wall_seconds": 24.1,
+   "response": {
+    "results": [
+     {
+      "id": "word-count",
+      "check": "checkWordCount",
+      "requirement": "Meet the word limit",
+      "status": "Missing",
+      "explanation": "Draft: 58 words. Required: 150–250 words.",
+      "evidence": "",
+      "next_action": "Adjust draft length to meet the stated limit.",
+      "source": "Python word count"
+     },
+     {
+      "id": "R1",
+      "check": "checkContent",
+      "requirement": "Identify authors",
+      "status": "Missing",
+      "explanation": "Authors are not mentioned.",
+      "evidence": "",
+      "next_action": "Add the authors' names and publication year to the first sentence.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "1. Identify the article's authors and publication year in the first sentence."
+     },
+     {
+      "id": "R2",
+      "check": "checkContent",
+      "requirement": "Describe study method",
+      "status": "Needs review",
+      "explanation": "Method description is incomplete.",
+      "evidence": "Some students got comments and some got a checklist.",
+      "next_action": "Provide more details about the study's participants and comparisons.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "2. Describe the study's method, including who participated and what the researchers compared."
+     },
+     {
+      "id": "R3",
+      "check": "checkContent",
+      "requirement": "Report main findings",
+      "status": "Present",
+      "explanation": "",
+      "evidence": "The study found that feedback helps students.",
+      "next_action": "",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "3. Report the study's main findings."
+     },
+     {
+      "id": "R4",
+      "check": "checkContent",
+      "requirement": "State a limitation",
+      "status": "Missing",
+      "explanation": "No limitation is mentioned.",
+      "evidence": "",
+      "next_action": "Add a sentence discussing a limitation of the study.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "4. State at least one limitation of the study."
+     },
+     {
+      "id": "R5",
+      "check": "checkContent",
+      "requirement": "Explain findings' relevance",
+      "status": "Needs review",
+      "explanation": "Relevance explanation is not clear or direct.",
+      "evidence": "I think teachers should give more feedback because students like it and it makes them feel supported in their work.",
+      "next_action": "Rewrite the final sentence to clearly explain why the findings matter for writing courses.",
+      "source": "Purdue GenAI (quotes verified)",
+      "instruction_quote": "5. End with one sentence explaining why the findings matter for writing courses."
+     }
+    ],
+    "notes": [],
+    "instruction_issues": [],
+    "ai_enabled": true,
+    "summary": "The draft lacks key elements, most importantly identifying the authors and publication year, and stating a limitation of the study. It needs significant revision to meet the assignment requirements.",
+    "model": "llama3.3:70b",
+    "seconds": 24.0,
+    "counts": {
+     "Present": 1,
+     "Needs review": 2,
+     "Not evaluated": 0,
+     "Missing": 3
+    },
+    "run_id": "341555b7-5b44-4749-8de1-14c94ac5f364"
+   },
+   "comparison": [
+    {
+     "key": "authors_year",
+     "expected": [
+      "Missing"
+     ],
+     "actual": "Missing",
+     "match": true
+    },
+    {
+     "key": "method",
+     "expected": [
+      "Missing",
+      "Needs review"
+     ],
+     "actual": "Needs review",
+     "match": true
+    },
+    {
+     "key": "findings",
+     "expected": [
+      "Missing",
+      "Needs review"
+     ],
+     "actual": "Present",
+     "match": false
+    },
+    {
+     "key": "limitation",
+     "expected": [
+      "Missing"
+     ],
+     "actual": "Missing",
+     "match": true
+    },
+    {
+     "key": "implications",
+     "expected": [
+      "Missing",
+      "Needs review"
+     ],
+     "actual": "not returned",
+     "match": false
+    },
+    {
+     "key": "word_count",
+     "expected": [
+      "Missing"
+     ],
+     "actual": "Missing",
+     "match": true
+    }
+   ]
+  },
+  {
+   "case": "draft_2_okay.txt + added limitation sentence",
+   "quality_label": "Okay draft after revision",
+   "wall_seconds": 150.2,
+   "response": {
+    "error": "Model request failed after 2 attempts (TimeoutError). No content results were generated; try again."
+   },
+   "comparison": []
+  }
+ ]
+}
