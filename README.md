@@ -82,14 +82,15 @@ The terminal and the status line on the page say why the AI checker is not avail
 From the repository root:
 
 ```powershell
-py -m unittest discover -s tests -v                      # offline, no API calls (52 tests)
+py -m unittest tests.test_readiness_app -v              # current app, offline, no API calls (28 tests)
+py -m unittest discover -s tests                         # all 52; first: py -m pip install -r legacy\owl-chatbot\requirements.txt
 py experiments\run_edge_cases.py --name edge_cases_DATE  # needs the server running
 py experiments\run_instruction_conflict_cases.py --name instruction_conflict_cases_DATE
 py experiments\run_web_app_cases.py --name web_app_cases_DATE   # live model only if the server has a key
 py experiments\run_browser_check.py --name browser_check_DATE   # needs: py -m pip install playwright; py -m playwright install chromium
 ```
 
-`tests/test_readiness.py` covers the legacy Streamlit prototype's checker modules; `tests/test_readiness_app.py` covers the current app. The offline tests check the code; they do not show that the live Purdue GenAI connection works.
+`tests/test_readiness_app.py` covers the current app. `tests/test_readiness.py` covers the legacy Streamlit prototype and fails to import without the legacy requirements (`openai`). The offline tests check the code; they do not show that the live Purdue GenAI connection works.
 
 To use a different model, set `OWL_AI_MODEL` to an id from `https://genai.rcac.purdue.edu/api/models` and restart. If it is unset, the server uses the first available model in `PREFERRED_MODELS` in `readiness_app/server.py` (currently `llama3.3:70b`). The page shows which model is connected.
 
